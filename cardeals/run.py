@@ -25,7 +25,7 @@ from datetime import datetime, timedelta, timezone
 from . import alert, models, sources, vin
 from .landed import landed_cost
 from .score import (DISCOVERY_CUTOFF, PRIMARY_CUTOFF, RankWeights, Scored,
-                    rank, score_discovery, score_model)
+                    composite_rank, score_discovery, score_model)
 from .store import Store
 
 # Collect wider than we report so the regression learns the full price curve,
@@ -145,8 +145,14 @@ def pick_primary(store: Store) -> list[Scored]:
         if model.startswith("Ioniq"):
             for s in strong:
                 enrich_ioniq(s)
-        strong = rank(strong, t["weights"])   # secondary mileage/year sort
+        # Record each pick's composite (z + this target's secondary weights) so
+        # picks from all targets can be ranked together. deal_score is a robust
+        # z standardized per-model, so it's comparable across models; the weights
+        # refine ordering within a target (e.g. low-mileage Ioniqs first).
+        for s in strong:
+            s.rank_score = composite_rank(s, t["weights"])
         picks += strong
+    picks.sort(key=lambda s: s.rank_score)   # global order across all targets
     return picks
 
 
@@ -228,6 +234,25 @@ def render(primary: list[Scored], discovery: list[Scored]) -> str:
     return "\n".join(lines)
 
 
+def select_alerts(primary: list[Scored], cap: int = 6) -> list[Scored]:
+    """Pick which primary deals hit the phone. Two goals: alert only clean cars
+    (no beater flags), and guarantee representation — the best clean pick of
+    each target model appears before any model gets a second slot. This is a
+    "watch these four models" tool, so a strong clean i4 shouldn't crowd out the
+    best clean Model 3. report.md still carries the full ranked list."""
+    clean = [p for p in primary if not (BEATER_FLAGS & set(p.flags))]  # global-sorted
+    chosen: list[Scored] = []
+    seen: set = set()
+    for p in clean:                      # round 1: best clean pick of each model
+        if (p.make.upper(), p.model.upper()) not in seen:
+            chosen.append(p)
+            seen.add((p.make.upper(), p.model.upper()))
+    for p in clean:                      # then fill with the next best overall
+        if p not in chosen:
+            chosen.append(p)
+    return sorted(chosen[:cap], key=lambda p: p.rank_score)
+
+
 def _triggers(picks: list[Scored], kind: str) -> list[alert.Trigger]:
     """Build push notifications. The body spells out the three prices so they're
     not confused: ask (sticker), est market (what the model says it's worth),
@@ -272,11 +297,8 @@ def main() -> int:
                      f"${d['current_price']:,} ({pct:.1f}% off, "
                      f"{d['days_listed']:.0f} days listed) {d['url']}\n")
 
-    # Phone alerts should lead with clean cars: demote anything carrying a
-    # "cheap for a bad reason" flag (e.g. a 120k-mile battery-warranty-exhausted
-    # i4) to the bottom of the top-5, without dropping it from report.md.
-    alertable = sorted(primary, key=lambda p: 1 if (BEATER_FLAGS & set(p.flags)) else 0)
-    alert.dispatch(_triggers(alertable[:5], "NEW") + _triggers(discovery, "DISCOVERY"))
+    alert.dispatch(_triggers(select_alerts(primary), "NEW")
+                   + _triggers(discovery, "DISCOVERY"))
 
     with open(args.out, "w") as fh:
         fh.write(body)
