@@ -2,7 +2,7 @@
 
 ## Primary targets
 
-97 listing(s) below z=-1.25.
+91 listing(s) below z=-1.25.
 
 ## 2023 BMW i4 eDrive30 GC — $19,995 ask / $23,188 landed
 - Model estimate: $25,988 (+23.1% under)
@@ -31,30 +31,6 @@
 - Check: mileage-far-above-norm, battery-warranty-exhausted
 - https://debossmotors.com/listings/2023-bmw-i4/
 
-## 2018 Tesla Model 3 Long Range — $9,900 ask / $12,678 landed
-- Model estimate: $13,699 (+27.7% under)
-- Score: -4.95 (hedonic)
-- Landed adds $2,778 (transport $1,274, tax $619, doc $500, 2,654 mi)
-- 177,012 mi | Phoenix, AZ | via marketcheck
-- Check: battery-warranty-exhausted
-- https://www.easycarauto.com/inventory/tesla/model-3/015072/
-
-## 2021 Tesla Model 3 Standard Range — $9,999 ask / $12,223 landed
-- Model estimate: $13,226 (+24.4% under)
-- Score: -4.31 (hedonic)
-- Landed adds $2,224 (transport $414, tax $625, doc $800, 575 mi)
-- 141,432 mi | Dumfries, VA | via marketcheck
-- Check: mileage-far-above-norm, battery-warranty-exhausted
-- https://www.premierautova.com/used-2021-TESLA-MODEL-3-Standard-Range-Plus-dumfries-virginia-22026/vd/649554
-
-## 2019 Tesla Model 3 Long Range — $9,999 ask / $12,268 landed
-- Model estimate: $13,202 (+24.3% under)
-- Score: -4.28 (hedonic)
-- Landed adds $2,269 (transport $559, tax $625, doc $700, 776 mi)
-- 125,087 mi | Raleigh, NC | via marketcheck
-- Check: battery-warranty-exhausted
-- https://www.crownroyaldrivenc.com/inventory/tesla/model-3/crd-437484/
-
 ## 2023 Hyundai IONIQ 5 SEL — $13,950 ask / $16,905 landed
 - Model estimate: $19,232 (+27.5% under)
 - Score: -6.91 (hedonic)
@@ -66,45 +42,36 @@
 - Check: mileage-far-above-norm, battery-warranty-exhausted, open-battery-recall
 - http://www.jvautowholesale.com/details-2023-hyundai-ioniq_5-sel_awd-used-km8kndaf9pu227397.html
 
-## 2018 Tesla Model 3 Long Range — $9,999 ask / $12,223 landed
-- Model estimate: $13,133 (+23.9% under)
-- Score: -4.21 (hedonic)
-- Landed adds $2,224 (transport $414, tax $625, doc $800, 575 mi)
-- 148,102 mi | Dumfries, VA | via marketcheck
-- Check: battery-warranty-exhausted
-- https://www.premierautova.com/used-2018-TESLA-MODEL-3-Range-Battery-dumfries-virginia-22026/vd/648777
-
-## 2019 Tesla Model 3 Long Range — $10,500 ask / $11,856 landed
-- Model estimate: $13,704 (+23.4% under)
-- Score: -4.12 (hedonic)
-- Landed adds $1,356 (transport $140, tax $656, doc $175, 228 mi)
-- 141,419 mi | Yonkers, NY | via marketcheck
-- Check: battery-warranty-exhausted
-- https://www.pristineautocareny.com/inventory///103096/
-
-## 2019 Tesla Model 3 Long Range — $9,999 ask / $12,223 landed
-- Model estimate: $13,010 (+23.1% under)
-- Score: -4.07 (hedonic)
-- Landed adds $2,224 (transport $414, tax $625, doc $800, 575 mi)
-- 164,547 mi | Dumfries, VA | via marketcheck
-- Check: battery-warranty-exhausted
-- https://www.premierautova.com/used-2019-TESLA-MODEL-3-Long-Range-dumfries-virginia-22026/vd/650271
-
-## 2018 Tesla Model 3 Long Range — $10,990 ask / $13,620 landed
-- Model estimate: $13,798 (+20.3% under)
-- Score: -3.56 (hedonic)
-- Landed adds $2,630 (transport $1,473, tax $687, doc $85, 3,068 mi)
-- 154,736 mi | Roseville, CA | via marketcheck
-- Check: battery-warranty-exhausted
-- https://www.lasmotorsllc.com/inventory/tesla/model-3/051001/
-
-## 2021 Tesla Model 3 Standard Range — $11,750 ask / $14,056 landed
-- Model estimate: $14,496 (+18.9% under)
-- Score: -3.31 (hedonic)
-- Landed adds $2,306 (transport $687, tax $734, doc $500, 954 mi)
-- 119,557 mi | Lafayette, IN | via marketcheck
+## 2023 Tesla Model 3 - — $11,999 ask / $14,393 landed
+- Model estimate: $16,122 (+25.6% under)
+- Score: -3.7 (hedonic)
+- Landed adds $2,394 (transport $559, tax $750, doc $700, 776 mi)
+- 112,987 mi | Raleigh, NC | via marketcheck
 - Check: mileage-far-above-norm, battery-warranty-exhausted
-- https://www.nicksautonook.com/vehicle-details/2021-tesla-model-3-standard-range-plus-sedan-368fce96e1ff4be492170067877b4056
+- https://www.crownroyaldrivenc.com/inventory/tesla/model-3/crd-438896/
+
+## 2022 Tesla Model 3 Standard Range — $12,008 ask / $14,402 landed
+- Model estimate: $15,580 (+22.9% under)
+- Score: -3.3 (hedonic)
+- Landed adds $2,394 (transport $559, tax $750, doc $700, 776 mi)
+- 128,179 mi | Raleigh, NC | via marketcheck
+- Check: mileage-far-above-norm, battery-warranty-exhausted
+- https://www.crownroyaldrivenc.com/inventory/tesla/model-3/crd-286054/
+
+## 2023 Tesla Model 3 - — $12,300 ask / $14,621 landed
+- Model estimate: $15,811 (+22.2% under)
+- Score: -3.19 (hedonic)
+- Landed adds $2,321 (transport $667, tax $769, doc $500, 927 mi)
+- 162,431 mi | Louisville, KY | via marketcheck
+- Check: mileage-far-above-norm, battery-warranty-exhausted
+- https://www.thekingdomautodealership.com/inventory/tesla/model-3/202680/
+
+## 2023 Tesla Model 3 - — $14,500 ask / $17,349 landed
+- Model estimate: $18,313 (+20.8% under)
+- Score: -2.98 (hedonic)
+- Landed adds $2,849 (transport $1,473, tax $906, doc $85, 3,068 mi)
+- 20,465 mi | Los Angeles, CA | via marketcheck
+- https://autostopgroupinc.com/product/367
 
 ## 2023 BMW i4 eDrive30 GC — $26,950 ask / $29,820 landed
 - Model estimate: $30,346 (+11.2% under)
@@ -120,13 +87,13 @@
 - 40,622 mi | Valley Stream, NY | via marketcheck
 - https://www.cpmautos.com/2023-BMW-I4-Valley-Stream-NY-North-Valley-Stream-Lynbrook-Woodmere-Nassau/used_car/InwqaEV0mOk=
 
-## 2021 Tesla Model 3 Standard Range — $10,995 ask / $13,765 landed
-- Model estimate: $13,079 (+15.9% under)
-- Score: -2.79 (hedonic)
-- Landed adds $2,770 (transport $798, tax $687, doc $900, 1,377 mi)
-- 174,397 mi | Orlando, FL | via marketcheck
+## 2023 Tesla Model 3 Long Range — $13,450 ask / $15,890 landed
+- Model estimate: $16,841 (+20.1% under)
+- Score: -2.88 (hedonic)
+- Landed adds $2,440 (transport $414, tax $841, doc $800, 575 mi)
+- 119,662 mi | Dumfries, VA | via marketcheck
 - Check: mileage-far-above-norm, battery-warranty-exhausted
-- https://407motorgroup.com/vdp/24107927/Used-2021-Tesla-Model-3-Standard-Range-Plus-for-sale-in-Orlando-FL-32807
+- https://www.premierautova.com/used-2023-TESLA-MODEL-3-LONG-RANGE-dumfries-virginia-22026/vd/650456
 
 ## 2023 BMW i4 eDrive30 GC — $23,388 ask / $25,550 landed
 - Model estimate: $26,141 (+10.5% under)
@@ -134,6 +101,14 @@
 - Landed adds $2,162 (transport $140, tax $1,462, doc $175, 228 mi)
 - 47,216 mi | Valley Stream, NY | via marketcheck
 - https://www.cpmautos.com/2023-BMW-I4-Valley-Stream-NY-North-Valley-Stream-Lynbrook-Woodmere-Nassau/used_car/Ha6tIIvq6hk=
+
+## 2023 Tesla Model 3 - — $13,495 ask / $16,281 landed
+- Model estimate: $16,718 (+19.3% under)
+- Score: -2.76 (hedonic)
+- Landed adds $2,786 (transport $1,473, tax $843, doc $85, 3,068 mi)
+- 111,687 mi | Sacramento, CA | via marketcheck
+- Check: mileage-far-above-norm, battery-warranty-exhausted
+- https://www.revdmotors.com/inventory/tesla/model3/437960/
 
 ## 2023 BMW i4 eDrive30 GC — $23,988 ask / $26,187 landed
 - Model estimate: $26,516 (+9.5% under)
@@ -150,43 +125,12 @@
 - Check: mileage-far-above-norm
 - https://www.floridafinecars.com/carsforsale/2023-BMW-I4-ORLANDO-FL-Stock=160478
 
-## 2018 Tesla Model 3 Long Range — $11,900 ask / $14,803 landed
-- Model estimate: $13,878 (+14.3% under)
-- Score: -2.51 (hedonic)
-- Landed adds $2,903 (transport $1,274, tax $744, doc $500, 2,654 mi)
-- 138,767 mi | Phoenix, AZ | via marketcheck
-- Check: battery-warranty-exhausted
-- https://www.easycarauto.com/inventory/tesla/model-3/062019/
-
-## 2019 Tesla Model 3 Standard Range — $11,995 ask / $14,389 landed
-- Model estimate: $13,902 (+13.7% under)
-- Score: -2.42 (hedonic)
-- Landed adds $2,394 (transport $559, tax $750, doc $700, 776 mi)
-- 64,045 mi | Kannapolis, NC | via marketcheck
-- https://www.foreignmotorsclt.com/details/used-2019-tesla-model-3/124500114
-
-## 2018 Tesla Model 3 Long Range — $11,999 ask / $13,884 landed
-- Model estimate: $13,854 (+13.4% under)
-- Score: -2.36 (hedonic)
-- Landed adds $1,885 (transport $350, tax $750, doc $400, 265 mi)
-- 123,622 mi | East Orange, NJ | via marketcheck
-- Check: battery-warranty-exhausted
-- https://www.autocenternj.com/2018-Tesla-Model-3-Orange-NJ-East-Orange-Irvington-Maplewood-Essex/used_car/mJengJ5h6rk=
-
-## 2021 Tesla Model 3 Standard Range — $12,500 ask / $15,224 landed
-- Model estimate: $14,395 (+13.2% under)
-- Score: -2.33 (hedonic)
-- Landed adds $2,724 (transport $1,473, tax $781, doc $85, 3,068 mi)
-- 76,379 mi | Sacramento, CA | via marketcheck
-- https://www.allstateautodeals.com/inventory/tesla/model-3/867731/
-
-## 2018 Tesla Model 3 Long Range — $11,450 ask / $13,765 landed
-- Model estimate: $13,180 (+13.1% under)
-- Score: -2.32 (hedonic)
-- Landed adds $2,315 (transport $414, tax $716, doc $800, 575 mi)
-- 138,492 mi | Dumfries, VA | via marketcheck
-- Check: battery-warranty-exhausted
-- https://www.premierautova.com/used-2018-TESLA-MODEL-3-Long-Range-dumfries-virginia-22026/vd/650293
+## 2023 Tesla Model 3 - — $14,995 ask / $17,904 landed
+- Model estimate: $18,095 (+17.1% under)
+- Score: -2.46 (hedonic)
+- Landed adds $2,909 (transport $1,387, tax $937, doc $200, 2,889 mi)
+- 25,585 mi | Everett, WA | via marketcheck
+- https://www.pharaohsmotor.com/inventory/tesla/model3/100399/
 
 ## 2024 Hyundai IONIQ 6 SE — $19,995 ask / $22,918 landed
 - Model estimate: $22,629 (+11.6% under)
@@ -199,6 +143,14 @@
 - Check: open-battery-recall
 - https://eastside-auto.com/vdp/24034809/Used-2024-Hyundai-Ioniq-6-SE-AWD-for-sale-in-Minneapolis-MN-55071
 
+## 2022 Tesla Model 3 Long Range — $13,450 ask / $15,890 landed
+- Model estimate: $16,026 (+16.1% under)
+- Score: -2.31 (hedonic)
+- Landed adds $2,440 (transport $414, tax $841, doc $800, 575 mi)
+- 121,893 mi | Dumfries, VA | via marketcheck
+- Check: mileage-far-above-norm, battery-warranty-exhausted
+- https://www.premierautova.com/used-2022-TESLA-MODEL-3-LONG-RANGE-dumfries-virginia-22026/vd/649500
+
 ## 2022 Hyundai IONIQ 5 SE — $14,900 ask / $17,907 landed
 - Model estimate: $18,488 (+19.4% under)
 - Score: -4.69 (hedonic)
@@ -210,20 +162,19 @@
 - Check: mileage-far-above-norm, battery-warranty-exhausted, open-battery-recall
 - https://dealsonwheels-logan.com/vehicle-listings/2022-hyundai-ioniq-5-se/
 
-## 2018 Tesla Model 3 Long Range — $11,995 ask / $14,688 landed
-- Model estimate: $13,787 (+13.0% under)
-- Score: -2.3 (hedonic)
-- Landed adds $2,693 (transport $1,473, tax $750, doc $85, 3,068 mi)
-- 156,920 mi | San Jose, CA | via marketcheck
-- Check: battery-warranty-exhausted
-- https://www.triplemmotor.com/details/used-2018-tesla-model-3/127759532
-
 ## 2023 BMW i4 eDrive40 GC — $27,499 ask / $31,467 landed
 - Model estimate: $30,051 (+8.5% under)
 - Score: -2.25 (hedonic)
 - Landed adds $3,968 (transport $1,364, tax $1,719, doc $500, 2,842 mi)
 - 22,988 mi | Las Vegas, NV | via marketcheck
 - https://www.contractautomotive.net/Inventory/Details/6fcdebd1-a250-4999-89a1-49928de32c55
+
+## 2023 Tesla Model 3 - — $14,900 ask / $17,475 landed
+- Model estimate: $17,541 (+15.1% under)
+- Score: -2.17 (hedonic)
+- Landed adds $2,575 (transport $559, tax $931, doc $700, 776 mi)
+- 23,479 mi | Kannapolis, NC | via marketcheck
+- https://www.foreignmotorsclt.com/details/used-2023-tesla-model-3/124500005
 
 ## 2025 Hyundai IONIQ 5 SE — $22,550 ask / $25,145 landed
 - Model estimate: $25,194 (+10.5% under)
@@ -233,6 +184,30 @@
 - Charge port: NACS
 - Battery warranty remaining (federal 8yr/100k floor): ~84 months
 - https://www.hyundaiofakron.com/used/Hyundai/2025-Hyundai-IONIQ-5-6c50631dac181c46cdfd0dfe1e53d600.htm
+
+## 2022 Tesla Model 3 Standard Range — $13,300 ask / $15,683 landed
+- Model estimate: $15,502 (+14.2% under)
+- Score: -2.05 (hedonic)
+- Landed adds $2,383 (transport $667, tax $831, doc $500, 927 mi)
+- 140,768 mi | Louisville, KY | via marketcheck
+- Check: mileage-far-above-norm, battery-warranty-exhausted
+- https://www.thekingdomautodealership.com/inventory/tesla/model-3/202678/
+
+## 2022 Tesla Model 3 Standard Range — $13,450 ask / $15,890 landed
+- Model estimate: $15,644 (+14.0% under)
+- Score: -2.03 (hedonic)
+- Landed adds $2,440 (transport $414, tax $841, doc $800, 575 mi)
+- 118,705 mi | Dumfries, VA | via marketcheck
+- Check: mileage-far-above-norm, battery-warranty-exhausted
+- https://www.premierautova.com/used-2022-TESLA-MODEL-3--dumfries-virginia-22026/vd/649537
+
+## 2022 Tesla Model 3 Standard Range — $13,775 ask / $16,608 landed
+- Model estimate: $15,954 (+13.7% under)
+- Score: -1.98 (hedonic)
+- Landed adds $2,833 (transport $1,387, tax $861, doc $200, 2,889 mi)
+- 160,141 mi | Puyallup, WA | via marketcheck
+- Check: mileage-far-above-norm, battery-warranty-exhausted
+- https://www.pacautocenter.com/Inventory/Details/7ae0a070-d9ad-41fe-a9d9-d197d3967206
 
 ## 2022 Hyundai IONIQ 5 SE — $15,919 ask / $19,073 landed
 - Model estimate: $19,048 (+16.4% under)
@@ -252,20 +227,19 @@
 - 11,023 mi | Marietta, GA | via marketcheck
 - https://www.driveadream.com/used/BMW/2023-BMW-i4-8593e6bdac1840e460b67eb2b131a23f.htm
 
+## 2023 Tesla Model 3 - — $15,499 ask / $18,411 landed
+- Model estimate: $17,858 (+13.2% under)
+- Score: -1.92 (hedonic)
+- Landed adds $2,912 (transport $1,473, tax $969, doc $85, 3,068 mi)
+- 32,689 mi | Los Angeles, CA | via marketcheck
+- https://www.auctiondirectmotors.com/inventory/tesla/model-3/221/
+
 ## 2022 BMW i4 eDrive40 GC — $23,789 ask / $27,219 landed
 - Model estimate: $25,615 (+7.1% under)
 - Score: -1.9 (hedonic)
 - Landed adds $3,430 (transport $1,473, tax $1,487, doc $85, 3,068 mi)
 - 75,764 mi | Los Angeles, CA | via marketcheck
 - https://www.karplus2.net/details/used-2022-bmw-i4/124368103
-
-## 2021 Tesla Model 3 Standard Range — $11,999 ask / $14,348 landed
-- Model estimate: $13,345 (+10.1% under)
-- Score: -1.83 (hedonic)
-- Landed adds $2,349 (transport $414, tax $750, doc $800, 575 mi)
-- 119,645 mi | Dumfries, VA | via marketcheck
-- Check: mileage-far-above-norm, battery-warranty-exhausted
-- https://www.premierautova.com/used-2021-TESLA-MODEL-3-Standard-Range-Plus-dumfries-virginia-22026/vd/649527
 
 ## 2023 BMW i4 eDrive30 GC — $24,988 ask / $27,250 landed
 - Model estimate: $26,800 (+6.8% under)
@@ -281,13 +255,13 @@
 - 23,394 mi | Valley Stream, NY | via marketcheck
 - https://www.cpmautos.com/2023-BMW-I4-Valley-Stream-NY-North-Valley-Stream-Lynbrook-Woodmere-Nassau/used_car/3K6zeCQ8i6k=
 
-## 2023 Tesla Model 3 - — $11,999 ask / $14,393 landed
-- Model estimate: $13,333 (+10.0% under)
-- Score: -1.81 (hedonic)
-- Landed adds $2,394 (transport $559, tax $750, doc $700, 776 mi)
-- 112,987 mi | Raleigh, NC | via marketcheck
-- Check: mileage-far-above-norm, battery-warranty-exhausted
-- https://www.crownroyaldrivenc.com/inventory/tesla/model-3/crd-438896/
+## 2023 Tesla Model 3 - — $14,990 ask / $17,870 landed
+- Model estimate: $17,058 (+12.1% under)
+- Score: -1.77 (hedonic)
+- Landed adds $2,880 (transport $1,473, tax $937, doc $85, 3,068 mi)
+- 76,790 mi | Sacramento, CA | via marketcheck
+- Check: mileage-far-above-norm
+- https://www.galaxyautodeals.com/details/used-2023-tesla-model-3/127862985
 
 ## 2023 Hyundai IONIQ 5 SEL — $21,950 ask / $24,508 landed
 - Model estimate: $24,643 (+10.9% under)
@@ -307,13 +281,21 @@
 - 52,179 mi | Santa Clara, CA | via marketcheck
 - https://www.stevenscreekbmw.com/certified/BMW/2023-BMW-i4-near-San-Jose-2d836019ac184b5063bdeba2c4577922.htm
 
-## 2018 Tesla Model 3 Long Range — $11,999 ask / $14,348 landed
-- Model estimate: $13,263 (+9.5% under)
-- Score: -1.74 (hedonic)
-- Landed adds $2,349 (transport $414, tax $750, doc $800, 575 mi)
-- 123,104 mi | Dumfries, VA | via marketcheck
-- Check: battery-warranty-exhausted
-- https://www.premierautova.com/used-2018-TESLA-MODEL-3-Long-Range-dumfries-virginia-22026/vd/650281
+## 2022 Tesla Model 3 Standard Range — $13,995 ask / $16,813 landed
+- Model estimate: $15,904 (+12.0% under)
+- Score: -1.76 (hedonic)
+- Landed adds $2,818 (transport $1,473, tax $875, doc $85, 3,068 mi)
+- 169,800 mi | Tracy, CA | via marketcheck
+- Check: mileage-far-above-norm, battery-warranty-exhausted
+- https://www.noahsaffordablemotors.com/details/used-2022-tesla-model-3/126960112
+
+## 2023 Tesla Model 3 - — $14,895 ask / $17,202 landed
+- Model estimate: $16,878 (+11.7% under)
+- Score: -1.73 (hedonic)
+- Landed adds $2,307 (transport $641, tax $931, doc $350, 1,105 mi)
+- 147,224 mi | Downers Grove, IL | via marketcheck
+- Check: mileage-far-above-norm, battery-warranty-exhausted
+- https://www.downersgrovemotorsales.com/Inventory/Details/78a6bca0-699b-4610-8451-87dc10bd66cd
 
 ## 2023 Hyundai IONIQ 6 SEL — $18,920 ask / $21,621 landed
 - Model estimate: $22,100 (+14.4% under)
@@ -333,14 +315,6 @@
 - 51,647 mi | Dallas, TX | via marketcheck
 - https://dallascarsoftexas.com/vehicles/12205029-2022-BMW-i4/
 
-## 2022 Tesla Model 3 Standard Range — $12,008 ask / $14,402 landed
-- Model estimate: $13,247 (+9.4% under)
-- Score: -1.71 (hedonic)
-- Landed adds $2,394 (transport $559, tax $750, doc $700, 776 mi)
-- 128,179 mi | Raleigh, NC | via marketcheck
-- Check: mileage-far-above-norm, battery-warranty-exhausted
-- https://www.crownroyaldrivenc.com/inventory/tesla/model-3/crd-286054/
-
 ## 2023 BMW i4 eDrive30 GC — $26,101 ask / $28,432 landed
 - Model estimate: $27,836 (+6.2% under)
 - Score: -1.68 (hedonic)
@@ -348,20 +322,21 @@
 - 23,729 mi | Hempstead, NY | via marketcheck
 - https://www.cagautos.net/2023-BMW-I4-Hempstead-NY-Uniondale-West-Hempstead-Garden-City-Nassau/used_car/NN7cMkhiQcM=
 
-## 2018 Tesla Model 3 unknown — $12,995 ask / $15,379 landed
-- Model estimate: $14,244 (+8.8% under)
-- Score: -1.62 (hedonic)
-- Landed adds $2,384 (transport $687, tax $812, doc $500, 954 mi)
-- 95,199 mi | Griffith, IN | via marketcheck
-- http://www.lakemotorgroup.com/vehicles/2018%20Tesla%20Model%203/7741FA62-4BDD-11F1-91FA-CDB91B981250
+## 2022 Tesla Model 3 Long Range — $14,900 ask / $17,531 landed
+- Model estimate: $16,749 (+11.0% under)
+- Score: -1.63 (hedonic)
+- Landed adds $2,631 (transport $815, tax $931, doc $500, 1,698 mi)
+- 164,000 mi | Fargo, ND | via marketcheck
+- Check: mileage-far-above-norm, battery-warranty-exhausted
+- https://www.goodnewsauto.com/details/used-2022-tesla-model-3/120979054
 
-## 2019 Tesla Model 3 Long Range — $11,999 ask / $14,348 landed
-- Model estimate: $13,147 (+8.7% under)
-- Score: -1.61 (hedonic)
-- Landed adds $2,349 (transport $414, tax $750, doc $800, 575 mi)
-- 135,275 mi | Dumfries, VA | via marketcheck
-- Check: battery-warranty-exhausted
-- https://www.premierautova.com/used-2019-TESLA-MODEL-3-Long-Range-dumfries-virginia-22026/vd/650466
+## 2022 Tesla Model 3 Standard Range — $14,500 ask / $16,782 landed
+- Model estimate: $16,259 (+10.8% under)
+- Score: -1.6 (hedonic)
+- Landed adds $2,282 (transport $641, tax $906, doc $350, 1,105 mi)
+- 177,217 mi | Schaumburg, IL | via marketcheck
+- Check: mileage-far-above-norm, battery-warranty-exhausted
+- https://nomadautogroup.com/inventory/tesla/model3/F370343/
 
 ## 2024 Hyundai IONIQ 6 SE — $19,985 ask / $23,177 landed
 - Model estimate: $22,109 (+9.6% under)
@@ -374,27 +349,21 @@
 - Check: open-battery-recall
 - http://www.cmtcars3.com/pre-owned-cars/detail/2024-Hyundai-IONIQ-6-SE/1548813
 
-## 2020 Tesla Model 3 Standard Range — $13,500 ask / $15,863 landed
-- Model estimate: $14,764 (+8.6% under)
-- Score: -1.59 (hedonic)
-- Landed adds $2,363 (transport $934, tax $844, doc $200, 1,946 mi)
-- 19,363 mi | Grand Prairie, TX | via marketcheck
-- https://www.prestigeautobrokers.com/vehiclesDetail.php?183887
+## 2022 Tesla Model 3 Long Range — $14,995 ask / $17,118 landed
+- Model estimate: $16,765 (+10.6% under)
+- Score: -1.57 (hedonic)
+- Landed adds $2,123 (transport $526, tax $937, doc $275, 731 mi)
+- 161,120 mi | West Chester, OH | via marketcheck
+- Check: mileage-far-above-norm, battery-warranty-exhausted
+- https://www.unlimitedag.com/inventory/tesla/model-3/185485/
 
-## 2021 Tesla Model 3 Performance — $10,999 ask / $13,330 landed
-- Model estimate: $12,023 (+8.5% under)
-- Score: -1.58 (hedonic)
-- Landed adds $2,331 (transport $559, tax $687, doc $700, 776 mi)
-- 79,465 mi | Raleigh, NC | via marketcheck
-- https://www.crownroyaldrivenc.com/inventory/tesla/model-3/arham-car/
-
-## 2018 Tesla Model 3 Long Range — $11,995 ask / $14,344 landed
-- Model estimate: $13,094 (+8.4% under)
-- Score: -1.56 (hedonic)
-- Landed adds $2,349 (transport $414, tax $750, doc $800, 575 mi)
-- 156,557 mi | Fredericksburg, VA | via marketcheck
-- Check: battery-warranty-exhausted
-- https://route1motor.com/inventory/tesla/model3/RT10065/
+## 2022 Tesla Model 3 Long Range — $14,999 ask / $18,095 landed
+- Model estimate: $16,727 (+10.3% under)
+- Score: -1.54 (hedonic)
+- Landed adds $3,096 (transport $1,274, tax $937, doc $500, 2,654 mi)
+- 106,757 mi | Tempe, AZ | via marketcheck
+- Check: mileage-far-above-norm, battery-warranty-exhausted
+- https://www.desertautodeals.com/details/used-2022-tesla-model-3/127380811
 
 ## 2023 BMW i4 eDrive30 GC — $25,718 ask / $28,844 landed
 - Model estimate: $27,252 (+5.6% under)
@@ -422,6 +391,14 @@
 - Check: open-battery-recall
 - https://www.centralautohausdallas.com/vehicle-details/2024-hyundai-ioniq-6-se-sedan-db57f6ae725a4ca4b587c32b0a770a34
 
+## 2023 Tesla Model 3 - — $14,715 ask / $17,578 landed
+- Model estimate: $16,338 (+9.9% under)
+- Score: -1.49 (hedonic)
+- Landed adds $2,863 (transport $1,473, tax $920, doc $85, 3,068 mi)
+- 171,483 mi | Norco, CA | via marketcheck
+- Check: mileage-far-above-norm, battery-warranty-exhausted
+- https://www.pss.autos/used-cars-TESLA-MODEL-3-2023-455422-YZPBONEY
+
 ## 2023 Hyundai IONIQ 6 SEL — $19,995 ask / $23,188 landed
 - Model estimate: $22,439 (+10.9% under)
 - Score: -2.76 (hedonic)
@@ -433,21 +410,12 @@
 - Check: open-battery-recall
 - https://www.electricautogroup.com/autos/2023-Hyundai-Ioniq-6-83
 
-## 2019 Tesla Model 3 Rear-Wheel Drive Mid Range — $12,999 ask / $15,754 landed
-- Model estimate: $14,116 (+7.9% under)
-- Score: -1.48 (hedonic)
-- Landed adds $2,755 (transport $1,473, tax $812, doc $85, 3,068 mi)
-- 170,752 mi | Sacramento, CA | via marketcheck
-- Check: mileage-far-above-norm, battery-warranty-exhausted
-- https://saccitymotor.com/vehicles/11975735-2019-Tesla-Model%203/
-
-## 2019 Tesla Model 3 Rear-Wheel Drive Mid Range — $12,495 ask / $14,920 landed
-- Model estimate: $13,559 (+7.8% under)
+## 2023 Tesla Model 3 - — $15,999 ask / $18,942 landed
+- Model estimate: $17,735 (+9.8% under)
 - Score: -1.47 (hedonic)
-- Landed adds $2,425 (transport $559, tax $781, doc $700, 776 mi)
-- 137,695 mi | Charlotte, NC | via marketcheck
-- Check: battery-warranty-exhausted
-- https://www.konemotorsport.com/inventory/tesla/model3/190072/
+- Landed adds $2,943 (transport $1,473, tax $1,000, doc $85, 3,068 mi)
+- 37,188 mi | Los Angeles, CA | via marketcheck
+- https://www.auctiondirectmotors.com/inventory/tesla/model-3/220/
 
 ## 2023 Hyundai IONIQ 6 SE — $20,073 ask / $23,271 landed
 - Model estimate: $22,252 (+9.8% under)
@@ -495,22 +463,6 @@
 - OPEN ICCU recall campaigns: 24V204000, 24V868000
 - Check: mileage-far-above-norm, battery-warranty-exhausted, open-battery-recall
 - https://www.automobilessunsetllc.com/Inventory/Details/5d904c8e-452e-42dd-b54f-3cb83451d28e
-
-## 2018 Tesla Model 3 Long Range — $11,995 ask / $14,299 landed
-- Model estimate: $12,904 (+7.0% under)
-- Score: -1.35 (hedonic)
-- Landed adds $2,304 (transport $669, tax $750, doc $500, 929 mi)
-- 205,839 mi | West Columbia, SC | via marketcheck
-- Check: mileage-far-above-norm, battery-warranty-exhausted
-- https://www.ottichenterprise.com/inventory/tesla/model-3/new:034058/
-
-## 2018 Tesla Model 3 Long Range — $12,450 ask / $14,827 landed
-- Model estimate: $13,380 (+7.0% under)
-- Score: -1.34 (hedonic)
-- Landed adds $2,377 (transport $414, tax $778, doc $800, 575 mi)
-- 104,416 mi | Dumfries, VA | via marketcheck
-- Check: battery-warranty-exhausted
-- https://www.premierautova.com/used-2018-TESLA-MODEL-3-Long-Range-dumfries-virginia-22026/vd/648799
 
 ## 2023 BMW i4 eDrive30 GC — $27,981 ask / $31,673 landed
 - Model estimate: $29,363 (+4.7% under)
