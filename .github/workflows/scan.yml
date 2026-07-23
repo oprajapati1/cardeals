@@ -57,5 +57,3 @@ jobs:
             git commit -m "scan $(date -u +%FT%TZ)"
             git push origin data
           fi
-
-# (re-index nudge)
