@@ -60,9 +60,15 @@ earlier notes mention is not possible on this plan. Page budgets live in
 ## Alerting (Telegram)
 
 Set `TG_BOT_TOKEN` and `TG_CHAT_ID` (create the bot via @BotFather). Each run
-pushes the top 5 primary picks and top 5 discovery outliers (branded-title
-listings excluded) to your phone. Without the tokens the code no-ops and just
-writes `report.md`.
+pushes a **daily digest**: the standout deal, the best current clean pick for
+each target model (i4 / Model 3 / Ioniq 5 / Ioniq 6), and any discovery
+outliers — followed by the full ranked `report.md` as an attachment. The digest
+reflects the current market each day (not just brand-new listings); listings
+first seen in the last 36h are tagged 🆕. Without the tokens the code no-ops and
+just writes `report.md`.
+
+Only model year **2022 and newer** is collected, scored, and reported
+(`MIN_YEAR` in `run.py`).
 
 ## Scheduling
 

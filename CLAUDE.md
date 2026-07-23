@@ -80,7 +80,20 @@ trims start fragmenting the regression, that normalizer is where to look.
   hardcoded.
 - `_quality_flags` is the "why is this cheap" gate: branded title, mileage far
   above norm, warranty exhausted, open battery recall, price implausibly low vs
-  model, private-seller-no-VIN.
+  model, private-seller-no-VIN, early-Leaf battery degradation.
+
+## Year floor & daily digest
+
+- `MIN_YEAR = 2022` in `run.py`: only 2022+ cars are collected (via MarketCheck
+  `year_range` so cheapest-first paging still reaches newer cars), scored, and
+  reported. Change it in one place.
+- The daily Telegram push is a **digest** (`build_digest`): standout deal, best
+  current clean pick per target model, discovery outliers — plus the full
+  `report.md` sent as a document. It reads *current active* listings (not gated
+  by the `reported` table), so it always reflects today's market; the `reported`
+  table is no longer used to gate the digest.
+- `report.md` is the full ranked list (everything below cutoff); the digest is
+  the curated view. Both are produced every run and committed to `data`.
 
 ## Dev
 

@@ -88,10 +88,11 @@ def _normalize_trim(model: str | None, raw: str) -> str:
             return "Long Range"
         if "standard range" in low:
             return "Standard Range"
-        if raw and low != "base":
+        # 'Base', '-', or empty version → the entry-level Standard Range.
+        if raw and low not in ("base", "-", "--", "n/a"):
             return raw
-        return "Standard Range"  # Tesla 'Base' Model 3 is the Standard Range
-    return raw
+        return "Standard Range"
+    return raw if raw and raw not in ("-", "--") else "unknown"
 
 
 def canonical_trim(decoded: dict[str, Any], fallback: str | None) -> str:
