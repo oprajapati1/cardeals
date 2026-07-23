@@ -328,10 +328,15 @@ def main() -> int:
         fh.write(body)
 
     # Daily push: a compact digest (standout + best-per-model + discovery),
-    # then the full ranked report.md as an attachment.
-    digest = build_digest(primary, discovery)
-    if alert.send_telegram(digest, parse_mode=None):
-        alert.send_telegram_document(args.out, caption="Full ranked list")
+    # then the full ranked report.md as an attachment. Best-effort — a notify
+    # hiccup (e.g. a Telegram timeout) must never crash the scan and skip the
+    # DB commit that follows in CI.
+    try:
+        digest = build_digest(primary, discovery)
+        if alert.send_telegram(digest, parse_mode=None):
+            alert.send_telegram_document(args.out, caption="Full ranked list")
+    except Exception:
+        print(f"alerting failed (non-fatal):\n{traceback.format_exc()}", file=sys.stderr)
 
     print(body)
     store.close()   # checkpoint WAL into deals.db so CI can commit it cleanly

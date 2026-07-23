@@ -97,10 +97,10 @@ def _pick_trim(build: dict) -> str | None:
     """The real trim is build.version. build.trim is coarse ('Base', '35').
     Fall back to build.trim, then to None (VIN decode canonicalizes later)."""
     version = (build.get("version") or "").strip()
-    if version:
+    if version and version not in ("-", "--"):
         return version
     trim = (build.get("trim") or "").strip()
-    if trim and trim.lower() != "base":
+    if trim and trim.lower() != "base" and trim not in ("-", "--"):
         return trim
     return None
 

@@ -83,7 +83,7 @@ def send_telegram_document(path: str, caption: str = "") -> bool:
             f"https://api.telegram.org/bot{token}/sendDocument",
             data={"chat_id": chat, "caption": caption[:1024]},
             files={"document": ("report.md", fh, "text/markdown")},
-            timeout=30,
+            timeout=60,
         )
     return resp.ok
 

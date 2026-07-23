@@ -143,6 +143,19 @@ def enrich_store(conn: sqlite3.Connection, limit: int = 300) -> int:
     """Decode every VIN in `listings` lacking a cache entry, then overwrite the
     listing trim with the canonical one. Run after each collection pass."""
     conn.executescript(VIN_CACHE_SCHEMA)
+
+    # Self-heal already-cached trims: a cached VIN is never re-decoded, so when a
+    # normalization rule changes (e.g. Tesla '-'/empty -> 'Standard Range') the
+    # old canonical would stick forever. Re-derive the suspicious ones in place.
+    for vin, model, trim_raw, series, canon in conn.execute(
+            "SELECT vin, model, trim_raw, series, canonical FROM vin_decode "
+            "WHERE canonical IS NULL OR canonical IN ('-', '--', '', 'unknown')").fetchall():
+        fixed = canonical_trim({"model": model, "trim_raw": trim_raw, "series": series}, canon)
+        if fixed != canon:
+            conn.execute("UPDATE vin_decode SET canonical = ? WHERE vin = ?", (fixed, vin))
+            conn.execute("UPDATE listings SET trim = ? WHERE vin = ?", (fixed, vin))
+    conn.commit()
+
     rows = conn.execute(
         """SELECT DISTINCT l.vin, l.trim FROM listings l
            LEFT JOIN vin_decode v ON v.vin = l.vin
