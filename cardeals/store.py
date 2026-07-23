@@ -173,6 +173,23 @@ class Store:
                WHERE price > 3000 AND mileage IS NOT NULL AND year > 0"""
         ).fetchall()
 
+    def active(self, make: str, model: str) -> list[sqlite3.Row]:
+        """All currently-active listings for a model, regardless of whether they
+        were reported before. The daily digest uses this so it always shows the
+        best deal on the market today, not just brand-new arrivals."""
+        return self.conn.execute(
+            """SELECT * FROM listings
+               WHERE make = ? COLLATE NOCASE AND model = ? COLLATE NOCASE
+                 AND active = 1""",
+            (make, model),
+        ).fetchall()
+
+    def all_active(self) -> list[sqlite3.Row]:
+        """Every active listing across all models (discovery candidates)."""
+        return self.conn.execute(
+            "SELECT * FROM listings WHERE active = 1"
+        ).fetchall()
+
     def all_active_unreported(self) -> list[sqlite3.Row]:
         """Active, not-yet-reported listings across all models (discovery candidates)."""
         return self.conn.execute(

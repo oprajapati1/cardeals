@@ -83,6 +83,7 @@ class Scored:
     vin: str | None = None
     seller_type: str | None = None
     rank_score: float = 0.0   # global ranking key (composite of z + secondary weights)
+    new_today: bool = False   # first seen within the "newly listed" window
     # Model-specific annotations, filled in by run.py after scoring.
     warranty_months: int | None = None
     charge_port: str | None = None

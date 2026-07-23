@@ -61,16 +61,30 @@ def price_drops(conn: sqlite3.Connection, min_pct: float = 4.0,
     return [dict(r) for r in rows]
 
 
-def send_telegram(text: str) -> bool:
+def send_telegram(text: str, parse_mode: str | None = "HTML") -> bool:
     token, chat = os.environ.get("TG_BOT_TOKEN"), os.environ.get("TG_CHAT_ID")
     if not (token and chat):
         return False
+    payload = {"chat_id": chat, "text": text, "disable_web_page_preview": True}
+    if parse_mode:
+        payload["parse_mode"] = parse_mode
     resp = requests.post(
-        f"https://api.telegram.org/bot{token}/sendMessage",
-        json={"chat_id": chat, "text": text, "parse_mode": "HTML",
-              "disable_web_page_preview": False},
-        timeout=15,
-    )
+        f"https://api.telegram.org/bot{token}/sendMessage", json=payload, timeout=15)
+    return resp.ok
+
+
+def send_telegram_document(path: str, caption: str = "") -> bool:
+    """Send a file (the full report.md) as a Telegram document attachment."""
+    token, chat = os.environ.get("TG_BOT_TOKEN"), os.environ.get("TG_CHAT_ID")
+    if not (token and chat):
+        return False
+    with open(path, "rb") as fh:
+        resp = requests.post(
+            f"https://api.telegram.org/bot{token}/sendDocument",
+            data={"chat_id": chat, "caption": caption[:1024]},
+            files={"document": ("report.md", fh, "text/markdown")},
+            timeout=30,
+        )
     return resp.ok
 
 

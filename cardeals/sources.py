@@ -159,9 +159,14 @@ def _mc_search(params: dict, page_size: int, max_pages: int,
 
 
 def fetch_marketcheck(make: str, model: str, max_price: int = 45000,
-                      trim: str | None = None, api_key: str | None = None,
-                      page_size: int = 50, max_pages: int = 4) -> list[Listing]:
+                      trim: str | None = None, min_year: int | None = None,
+                      api_key: str | None = None, page_size: int = 50,
+                      max_pages: int = 4) -> list[Listing]:
     """Nationwide used listings for one make/model, cheapest first.
+
+    min_year filters at the API (year_range) rather than client-side: results
+    are sorted cheapest-first, so without a server-side year floor the pages
+    fill with old cheap cars and never reach newer ones we actually want.
 
     trim is intentionally NOT sent to the API by default: MarketCheck's trim
     filter keys off build.trim ('Base'), which cannot distinguish eDrive40 from
@@ -181,14 +186,17 @@ def fetch_marketcheck(make: str, model: str, max_price: int = 45000,
         "sort_by": "price",
         "sort_order": "asc",
     }
+    if min_year:
+        params["year_range"] = f"{min_year}-2030"
     if trim:
         params["trim"] = trim
     return _mc_search(params, page_size, max_pages, make, model)
 
 
 def fetch_marketcheck_ev(min_price: int = 10000, max_price: int = 40000,
-                         api_key: str | None = None, page_size: int = 50,
-                         max_pages: int = 6, sort_order: str = "asc") -> list[Listing]:
+                         min_year: int | None = None, api_key: str | None = None,
+                         page_size: int = 50, max_pages: int = 6,
+                         sort_order: str = "asc") -> list[Listing]:
     """Discovery mode: used battery-electric vehicles priced in [min_price,
     max_price], nationwide, regardless of make. Filters by fuel_type rather than
     an enumerated make list so we don't miss models we forgot to enumerate.
@@ -209,6 +217,8 @@ def fetch_marketcheck_ev(min_price: int = 10000, max_price: int = 40000,
         "sort_by": "price",
         "sort_order": sort_order,
     }
+    if min_year:
+        params["year_range"] = f"{min_year}-2030"
     return _mc_search(params, page_size, max_pages, None, None)
 
 
