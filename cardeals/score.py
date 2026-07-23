@@ -34,6 +34,8 @@ from typing import Sequence
 
 import numpy as np
 
+from .models import known_battery_degradation
+
 MIN_COMPS = 60
 PRIMARY_CUTOFF = -1.25
 DISCOVERY_CUTOFF = -2.5
@@ -143,6 +145,8 @@ def _quality_flags(row: dict, *, median_price: float | None = None,
 
     if battery_recall:
         flags.append("open-battery-recall")
+    if known_battery_degradation(row.get("make"), row.get("model"), row["year"]):
+        flags.append("battery-degradation-known")
 
     price = row.get("price", 0) or 0
     if median_price and price < 0.45 * median_price:

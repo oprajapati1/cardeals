@@ -120,3 +120,17 @@ def test_discovery_skips_thin_model_group():
 
 def test_discovery_cutoff_is_stricter_than_primary():
     assert DISCOVERY_CUTOFF < -1.25
+
+
+def test_early_leaf_gets_battery_degradation_flag():
+    # An old 1st-gen Leaf is cheap because its pack is worn, not because it's a
+    # deal — it must carry the degradation flag so discovery can skip it.
+    big = _population(120)
+    leaf = _row(8000, 2012, 55000, 3200, "SL", make="Nissan", model="LEAF")
+    scored = score_model(big + [leaf], [leaf], allow_fallback=False, min_comps=1)
+    assert scored, "leaf should have been scored in this setup"
+    assert "battery-degradation-known" in scored[0].flags
+    # A modern Leaf is not flagged for degradation.
+    modern = _row(8001, 2023, 20000, 18000, "SV", make="Nissan", model="LEAF")
+    s2 = score_model(big + [modern], [modern], allow_fallback=False, min_comps=1)
+    assert "battery-degradation-known" not in s2[0].flags

@@ -76,6 +76,22 @@ _ICCU_SIGNALS = ("iccu", "integrated charging control", "12v/24v/48v battery",
                  "loss of motive power", "charging control unit")
 
 
+# --------------------------------------------------------------------------
+# Known battery-degradation model years
+# --------------------------------------------------------------------------
+# Some EVs have batteries that age badly regardless of odometer, so a low price
+# reflects a worn-out pack, not a bargain. The 1st-gen Nissan Leaf (2011-2017)
+# is the canonical case: passive air-cooled cells, no thermal management, heavy
+# capacity loss with age/heat — a cheap old Leaf is cheap for that reason.
+# Keyed case-insensitively by model -> last model year considered degraded.
+BATTERY_DEGRADATION_THROUGH = {"leaf": 2017}
+
+
+def known_battery_degradation(make: str, model: str, year: int) -> bool:
+    cutoff = BATTERY_DEGRADATION_THROUGH.get((model or "").strip().lower())
+    return cutoff is not None and year <= cutoff
+
+
 def iccu_campaigns(recalls: list[dict]) -> list[str]:
     """From a NHTSA recallsByVehicle result list, return campaign numbers that
     match the ICCU failure mode (by known campaign id or component/summary)."""

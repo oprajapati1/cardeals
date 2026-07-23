@@ -186,15 +186,16 @@ def fetch_marketcheck(make: str, model: str, max_price: int = 45000,
     return _mc_search(params, page_size, max_pages, make, model)
 
 
-def fetch_marketcheck_ev(max_price: int = 40000, api_key: str | None = None,
-                         page_size: int = 50, max_pages: int = 6,
-                         sort_order: str = "asc") -> list[Listing]:
-    """Discovery mode: all used battery-electric vehicles under max_price,
-    nationwide, regardless of make. Filters by fuel_type rather than an
-    enumerated make list so we don't miss models we forgot to enumerate.
+def fetch_marketcheck_ev(min_price: int = 10000, max_price: int = 40000,
+                         api_key: str | None = None, page_size: int = 50,
+                         max_pages: int = 6, sort_order: str = "asc") -> list[Listing]:
+    """Discovery mode: used battery-electric vehicles priced in [min_price,
+    max_price], nationwide, regardless of make. Filters by fuel_type rather than
+    an enumerated make list so we don't miss models we forgot to enumerate.
 
-    The fuel_type parameter value is verified against the live API; MarketCheck
-    reports build.fuel_type == 'Electric' for BEVs.
+    min_price keeps quota off sub-$10k beaters (old degraded Leafs etc.) that
+    are cheap for a reason, not deals — discovery is for plausibly-good outliers.
+    fuel_type is verified against the live API (build.fuel_type == 'Electric').
     """
     key = api_key or os.environ.get("MARKETCHECK_API_KEY")
     if not key:
@@ -203,7 +204,7 @@ def fetch_marketcheck_ev(max_price: int = 40000, api_key: str | None = None,
         "api_key": key,
         "fuel_type": "Electric",
         "car_type": "used",
-        "price_range": f"0-{max_price}",
+        "price_range": f"{min_price}-{max_price}",
         "country": "US",
         "sort_by": "price",
         "sort_order": sort_order,

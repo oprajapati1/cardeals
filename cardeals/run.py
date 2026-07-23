@@ -53,10 +53,19 @@ PRIMARY_MODELS = {(t["make"].upper(), t["model"].upper()) for t in TARGETS}
 def _is_primary(make: str, model: str) -> bool:
     return ((make or "").upper(), (model or "").upper()) in PRIMARY_MODELS
 
+DISCOVERY_COLLECT_MIN = 10000   # EV-wide seed floor (skip sub-$10k beaters)
 DISCOVERY_COLLECT_MAX = 40000   # EV-wide seed ceiling
+DISCOVERY_MIN_YEAR = 2019       # discovery ignores cars older than this
+DISCOVERY_MIN_PRICE = 10000     # ...and cheaper than this
 DISCOVERY_TOP_N = 5             # cap discovery alert volume
 PRIMARY_MAX_PAGES = 3
 DISCOVERY_MAX_PAGES = 3
+
+# Flags that mean "cheap for a bad reason" — a discovery outlier carrying any of
+# these is noise, not a find, so it never gets alerted.
+BEATER_FLAGS = {"branded-title", "battery-warranty-exhausted",
+                "mileage-far-above-norm", "very-low-price-verify",
+                "price-implausibly-low-vs-model", "battery-degradation-known"}
 
 NEW_LISTING_HOURS = 36          # "newly listed" window for the digest
 _recall_cache: dict[tuple, list[dict]] = {}
@@ -79,7 +88,8 @@ def collect(store: Store) -> None:
 
     try:
         ev = sources.fetch_marketcheck_ev(
-            max_price=DISCOVERY_COLLECT_MAX, max_pages=DISCOVERY_MAX_PAGES)
+            min_price=DISCOVERY_COLLECT_MIN, max_price=DISCOVERY_COLLECT_MAX,
+            max_pages=DISCOVERY_MAX_PAGES)
         new, updated = store.upsert(ev)
         print(f"discovery EVs: {new} new, {updated} refreshed, {len(ev)} pulled")
     except Exception:
@@ -147,8 +157,12 @@ def pick_discovery(store: Store) -> list[Scored]:
             if not _is_primary(r["make"], r["model"])]
     scored = score_discovery(comps, live)
     strong = [s for s in scored if s.deal_score <= DISCOVERY_CUTOFF]
-    # Rank by residual after excluding anything with a title flag, then cap.
-    clean = [s for s in strong if "branded-title" not in s.flags]
+    # A real find is a big negative residual with NO "cheap for a bad reason"
+    # signal: recent enough, not dirt-cheap, and carrying no beater flags.
+    clean = [s for s in strong
+             if s.year >= DISCOVERY_MIN_YEAR
+             and s.price >= DISCOVERY_MIN_PRICE
+             and not (BEATER_FLAGS & set(s.flags))]
     clean.sort(key=lambda s: s.deal_score)
     return clean[:DISCOVERY_TOP_N]
 
@@ -215,14 +229,18 @@ def render(primary: list[Scored], discovery: list[Scored]) -> str:
 
 
 def _triggers(picks: list[Scored], kind: str) -> list[alert.Trigger]:
+    """Build push notifications. The body spells out the three prices so they're
+    not confused: ask (sticker), est market (what the model says it's worth),
+    and landed (ask + shipping + MA tax + fees — what you actually pay)."""
     out = []
     for p in picks:
-        flagnote = f" [{', '.join(p.flags)}]" if p.flags else ""
-        out.append(alert.Trigger(
-            kind, p.listing_id,
-            f"{p.year} {p.make} {p.model} {p.trim} ${p.price:,} (z={p.deal_score})",
-            f"{p.mileage:,} mi, {p.city} {p.state}, est ${p.predicted:,}{flagnote}",
-            p.url or ""))
+        lc = landed_cost(p.price, p.state, seller_type=p.seller_type)
+        flagnote = f"\n⚠ {', '.join(p.flags)}" if p.flags else ""
+        headline = f"{p.year} {p.make} {p.model} {p.trim}"
+        body = (f"${p.price:,} ask · est market ${p.predicted:,} · "
+                f"${lc.total:,} landed · z={p.deal_score}\n"
+                f"{p.mileage:,} mi · {p.city} {p.state} · via {p.source}{flagnote}")
+        out.append(alert.Trigger(kind, p.listing_id, headline, body, p.url or ""))
     return out
 
 
@@ -254,7 +272,11 @@ def main() -> int:
                      f"${d['current_price']:,} ({pct:.1f}% off, "
                      f"{d['days_listed']:.0f} days listed) {d['url']}\n")
 
-    alert.dispatch(_triggers(primary[:5], "NEW") + _triggers(discovery, "DISCOVERY"))
+    # Phone alerts should lead with clean cars: demote anything carrying a
+    # "cheap for a bad reason" flag (e.g. a 120k-mile battery-warranty-exhausted
+    # i4) to the bottom of the top-5, without dropping it from report.md.
+    alertable = sorted(primary, key=lambda p: 1 if (BEATER_FLAGS & set(p.flags)) else 0)
+    alert.dispatch(_triggers(alertable[:5], "NEW") + _triggers(discovery, "DISCOVERY"))
 
     with open(args.out, "w") as fh:
         fh.write(body)
