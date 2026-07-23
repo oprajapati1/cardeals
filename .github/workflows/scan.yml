@@ -1,0 +1,59 @@
+name: deal-scan
+
+# Runs once daily. MarketCheck plan is 500 calls/month, so keep it to one run
+# per day (see quota math in cardeals/run.py). Manual runs via the Actions tab
+# or `gh workflow run deal-scan`.
+on:
+  schedule:
+    - cron: "0 11 * * *"     # 11:00 UTC = 07:00 America/New_York (EDT)
+  workflow_dispatch:
+
+# Never let two scans write the DB at once; queue instead of cancel so a manual
+# run does not drop a scheduled one mid-write.
+concurrency:
+  group: deal-scan
+  cancel-in-progress: false
+
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Checkout code (main)
+        uses: actions/checkout@v4
+
+      # The comp history lives on an orphan `data` branch, not the Actions
+      # cache (which evicts after 7 idle days and would erase months of comps).
+      - name: Checkout DB history (data branch)
+        uses: actions/checkout@v4
+        with:
+          ref: data
+          path: _data
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install deps
+        run: pip install -r requirements.txt
+
+      - name: Scan
+        env:
+          MARKETCHECK_API_KEY: ${{ secrets.MARKETCHECK_API_KEY }}
+          TG_BOT_TOKEN: ${{ secrets.TG_BOT_TOKEN }}
+          TG_CHAT_ID: ${{ secrets.TG_CHAT_ID }}
+        run: python -m cardeals.run --db _data/deals.db --out _data/report.md
+
+      - name: Commit DB + report back to data branch
+        working-directory: _data
+        run: |
+          git config user.name "deal-scan-bot"
+          git config user.email "deal-scan-bot@users.noreply.github.com"
+          git add deals.db report.md
+          if git diff --staged --quiet; then
+            echo "no changes to commit"
+          else
+            git commit -m "scan $(date -u +%FT%TZ)"
+            git push origin data
+          fi

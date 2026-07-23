@@ -1,0 +1,18 @@
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+
+# Secrets — never commit
+.env
+
+# Local data & generated artifacts
+deals.db
+deals.db-wal
+deals.db-shm
+report.md
+
+# OS noise
+.DS_Store
