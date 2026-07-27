@@ -1,4 +1,4 @@
-# EV deal scan 2026-07-26
+# EV deal scan 2026-07-27
 
 ## Primary targets
 
