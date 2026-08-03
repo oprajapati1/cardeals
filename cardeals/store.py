@@ -14,7 +14,7 @@ import hashlib
 import json
 import sqlite3
 from dataclasses import asdict, dataclass, field
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from typing import Iterable, Optional
 
@@ -36,6 +36,7 @@ CREATE TABLE IF NOT EXISTS listings (
     lon          REAL,
     seller_type  TEXT,
     title_status TEXT,
+    one_owner    INTEGER,
     url          TEXT,
     raw          TEXT,
     first_seen   TEXT NOT NULL,
@@ -80,6 +81,7 @@ class Listing:
     lon: Optional[float] = None
     seller_type: Optional[str] = None
     title_status: Optional[str] = None
+    one_owner: Optional[bool] = None
     url: Optional[str] = None
     raw: dict = field(default_factory=dict)
 
@@ -102,7 +104,14 @@ class Store:
         self.conn.execute("PRAGMA synchronous=NORMAL")
         self.conn.execute(f"PRAGMA busy_timeout={busy_timeout_ms}")
         self.conn.executescript(SCHEMA)
+        self._migrate()
         self.conn.commit()
+
+    def _migrate(self) -> None:
+        """Add columns introduced after a DB was first created (e.g. one_owner)."""
+        cols = {r[1] for r in self.conn.execute("PRAGMA table_info(listings)")}
+        if "one_owner" not in cols:
+            self.conn.execute("ALTER TABLE listings ADD COLUMN one_owner INTEGER")
 
     def upsert(self, listings: Iterable[Listing]) -> tuple[int, int]:
         """Insert or refresh listings. Returns (new_count, updated_count)."""
@@ -120,17 +129,19 @@ class Store:
                 cur.execute(
                     """INSERT INTO listings (listing_id, source, source_id, vin, make,
                        model, trim, year, mileage, price, city, state, lat, lon,
-                       seller_type, title_status, url, raw, first_seen, last_seen, active)
+                       seller_type, title_status, one_owner, url, raw, first_seen,
+                       last_seen, active)
                        VALUES (:listing_id, :source, :source_id, :vin, :make, :model,
                        :trim, :year, :mileage, :price, :city, :state, :lat, :lon,
-                       :seller_type, :title_status, :url, :raw, :seen, :seen, 1)""",
+                       :seller_type, :title_status, :one_owner, :url, :raw, :seen, :seen, 1)""",
                     {**payload, "listing_id": lid, "seen": now},
                 )
                 new += 1
             else:
                 cur.execute(
                     """UPDATE listings SET price = :price, mileage = :mileage,
-                       last_seen = :seen, active = 1, raw = :raw
+                       last_seen = :seen, active = 1, raw = :raw,
+                       title_status = :title_status, one_owner = :one_owner
                        WHERE listing_id = :listing_id""",
                     {**payload, "listing_id": lid, "seen": now},
                 )
@@ -141,6 +152,17 @@ class Store:
             )
         self.conn.commit()
         return new, updated
+
+    def deactivate_stale(self, days: int = 4) -> int:
+        """Mark listings we haven't observed in `days` as inactive — they've most
+        likely sold or been pulled. They stay in the table as comps; they just
+        drop out of the 'currently available' report. Cheap reported cars are in
+        our daily pull window, so an unseen one really is gone."""
+        cutoff = (datetime.now(timezone.utc) - timedelta(days=days)).isoformat(timespec="seconds")
+        cur = self.conn.execute(
+            "UPDATE listings SET active = 0 WHERE active = 1 AND last_seen < ?", (cutoff,))
+        self.conn.commit()
+        return cur.rowcount
 
     def deactivate_missing(self, source: str, seen_ids: set[str]) -> int:
         """Mark listings absent from the latest pull as sold or pulled."""

@@ -1,9 +1,9 @@
 # cardeals
 
 Daily scanner for underpriced used EVs, scored against a hedonic price model and
-ranked by **landed cost** to Brookline, MA. Primary targets: BMW i4, Tesla
-Model 3, Hyundai Ioniq 5/6. A second **discovery** pass hunts statistical
-outliers across every used EV on the market.
+ranked by **landed cost** to Brookline, MA. Targets: **BMW i4** (eDrive40
+preferred), **Tesla Model 3**, **Hyundai Ioniq 5** (2025+ only — native NACS
+port, no ICCU recall). Results are tiered by Carfax signal (single-owner first).
 
 ## Setup
 
@@ -60,15 +60,17 @@ earlier notes mention is not possible on this plan. Page budgets live in
 ## Alerting (Telegram)
 
 Set `TG_BOT_TOKEN` and `TG_CHAT_ID` (create the bot via @BotFather). Each run
-pushes a **daily digest**: the standout deal, the best current clean pick for
-each target model (i4 / Model 3 / Ioniq 5 / Ioniq 6), and any discovery
-outliers — followed by the full ranked `report.md` as an attachment. The digest
-reflects the current market each day (not just brand-new listings); listings
-first seen in the last 36h are tagged 🆕. Without the tokens the code no-ops and
-just writes `report.md`.
+pushes a **daily digest**: the standout deal and the best single-owner pick for
+each target model (i4 / Model 3 / Ioniq 5), followed by the full tiered
+`report.md` as an attachment. The digest reflects the current market each day
+(not just brand-new listings); listings first seen in the last 36h are tagged 🆕.
+Without the tokens the code no-ops and just writes `report.md`.
 
-Only model year **2022 and newer** is collected, scored, and reported
-(`MIN_YEAR` in `run.py`).
+**Carfax:** MarketCheck exposes only clean-title and single-owner flags (no
+accident history — that's a paid per-VIN Carfax you run on your shortlist).
+`carfax_clean_title` is a sparse positive flag, so the report tiers on
+**single-owner + not-branded** ("look here first"), with a confirmed clean title
+shown as ✓. Sold/pulled listings are dropped after 4 days unseen.
 
 ## Scheduling
 

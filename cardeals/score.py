@@ -82,6 +82,8 @@ class Scored:
     flags: list[str]
     vin: str | None = None
     seller_type: str | None = None
+    title_status: str | None = None
+    one_owner: bool | None = None
     rank_score: float = 0.0   # global ranking key (composite of z + secondary weights)
     new_today: bool = False   # first seen within the "newly listed" window
     # Model-specific annotations, filled in by run.py after scoring.
@@ -187,6 +189,8 @@ def _mk_scored(row: dict, predicted: float, z: float, method: str,
         flags=flags,
         vin=row.get("vin"),
         seller_type=row.get("seller_type"),
+        title_status=row.get("title_status"),
+        one_owner=bool(row["one_owner"]) if row.get("one_owner") is not None else None,
     )
 
 

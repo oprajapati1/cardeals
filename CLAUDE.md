@@ -68,32 +68,50 @@ trims start fragmenting the regression, that normalizer is where to look.
 - ICCU recalls: NHTSA campaigns **24V204000 / 24V868000** (2022-24 Ioniq 5,
   2023-25 Ioniq 6). `vin.open_recalls` surfaces them live.
 
+## Targets (3 only)
+
+BMW i4 (eDrive40 preferred via `trim_pref` rank bonus), Tesla Model 3, Hyundai
+Ioniq 5. Ioniq 6 and discovery-mode were removed (owner only wants these three).
+Each target has `collect_min_year` (comps) vs `report_min_year` (what's shown):
+Ioniq 5 reports **2025+ only** (native NACS, no ICCU recall) but collects 2022+
+as comps; a dedicated 2025+ pull in `collect()` guarantees those newer cars land
+in the DB even though they're not the cheapest. `score_discovery` still exists in
+score.py but is unused.
+
 ## Scoring passes
 
-- **Primary** (`score_model`): known targets, cutoff **z ≤ -1.25**, peer-median
-  fallback allowed under `MIN_COMPS` (cold start only).
-- **Discovery** (`score_discovery`): all EVs grouped by (make, model), each fit
-  independently, cutoff **z ≤ -2.5**, **NO fallback** — thin groups are skipped,
-  because peer-median across unfamiliar models fabricates false positives.
-- **Secondary sort** (`RankWeights`): Ioniqs weight low mileage / newer year
-  over the last dollar of residual. Configurable per-target in `run.py`, not
-  hardcoded.
-- `_quality_flags` is the "why is this cheap" gate: branded title, mileage far
-  above norm, warranty exhausted, open battery recall, price implausibly low vs
-  model, private-seller-no-VIN, early-Leaf battery degradation.
+- **Primary** (`score_model`): cutoff **z ≤ -1.25**, peer-median fallback under
+  `MIN_COMPS` (cold start only). All targets ranked together by `rank_score`
+  (robust z + per-target secondary weights + eDrive40 trim bonus).
+- **Secondary sort** (`RankWeights`): Ioniq weights low mileage / newer year over
+  the last dollar of residual. Per-target in `run.py`, not hardcoded.
+- `_quality_flags` "why is this cheap" gate: branded title, mileage far above
+  norm, warranty exhausted, open battery recall, price implausibly low, private-
+  seller-no-VIN, early-Leaf battery degradation.
+
+## Carfax tiering (know the data)
+
+MarketCheck exposes only `carfax_clean_title` and `carfax_1_owner` — NO accident
+or service history (that's a paid per-VIN Carfax). Critically, **`carfax_clean_
+title` is a sparse POSITIVE flag** (True ~8%); False/None means *unconfirmed*,
+NOT branded. So don't gate on it. Tier 1 (`_is_clean_carfax`) = **single owner +
+not branded** (carfax_1_owner is well-populated); a confirmed clean title shows
+as a bonus ✓. `report.md` is tiered: "✅ single-owner, look here first" then
+"⚠️ everything else". The digest surfaces only `_is_good_pick` (Tier 1 + no
+beater flag). Stale listings (`deactivate_stale`, unseen > 4d) drop from
+"available" but stay as comps.
 
 ## Year floor & daily digest
 
-- `MIN_YEAR = 2022` in `run.py`: only 2022+ cars are collected (via MarketCheck
-  `year_range` so cheapest-first paging still reaches newer cars), scored, and
-  reported. Change it in one place.
-- The daily Telegram push is a **digest** (`build_digest`): standout deal, best
-  current clean pick per target model, discovery outliers — plus the full
-  `report.md` sent as a document. It reads *current active* listings (not gated
-  by the `reported` table), so it always reflects today's market; the `reported`
-  table is no longer used to gate the digest.
-- `report.md` is the full ranked list (everything below cutoff); the digest is
-  the curated view. Both are produced every run and committed to `data`.
+- Per-target `report_min_year` (i4/Model 3 = 2022, Ioniq 5 = 2025) filters what's
+  shown; `collect_min_year` (2022) filters what's pulled for comps. MarketCheck
+  `year_range` filters at the API so cheapest-first paging still reaches newer
+  cars.
+- The daily Telegram push is a **digest** (`build_digest`): standout deal + best
+  single-owner pick per target model, plus the full tiered `report.md` as a
+  document. Reads *current active* listings (not `reported`-gated) so it always
+  reflects today's market. Notification sends are wrapped try/except — a Telegram
+  timeout must never crash the scan and skip the CI DB commit.
 
 ## Dev
 

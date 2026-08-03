@@ -72,6 +72,14 @@ def test_priceless_row_dropped():
     assert _parse("NOPRICE00000000001-ii99-jj00") is None
 
 
+def test_one_owner_parsed_as_bool():
+    # carfax_1_owner: false in the fixture -> one_owner is False (not None).
+    l = _parse("WBY43AW05PFP63045-93fdf9fc-9c80")
+    assert l.one_owner is False
+    # A row without the field -> None (unknown), never a crash.
+    assert _parse("KM8KM4AE1NU069922-ee55-ff66").one_owner is None
+
+
 def test_source_and_id_stable():
     l = _parse("WBY43AW05PFP63045-93fdf9fc-9c80")
     assert l.source == "marketcheck"

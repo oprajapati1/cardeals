@@ -9,10 +9,9 @@ Environment:
     PUSHOVER_TOKEN / PUSHOVER_USER     optional, alternative push
 
 Quota budget (MarketCheck plan = 500 calls/month, 1 search page = 1 call):
-    primary: len(TARGETS) * PRIMARY_MAX_PAGES  = 4 * 3 = 12 calls
-    discovery: DISCOVERY_MAX_PAGES             = 3 calls
-    ~= 15 calls/run * ~30 days ~= 450/month, under the 500 cap. Bump the page
-    constants only if you move to a bigger plan.
+    3 targets * PRIMARY_MAX_PAGES pages, + one extra Ioniq 5 (2025+) pull
+    ~= 14 calls/run * ~30 days ~= 420/month, under the 500 cap. Bump the page
+    constant only if you move to a bigger plan.
 """
 
 from __future__ import annotations
@@ -24,53 +23,43 @@ from datetime import datetime, timedelta, timezone
 
 from . import alert, models, sources, vin
 from .landed import landed_cost
-from .score import (DISCOVERY_CUTOFF, PRIMARY_CUTOFF, RankWeights, Scored,
-                    composite_rank, score_discovery, score_model)
+from .score import (PRIMARY_CUTOFF, RankWeights, Scored, composite_rank,
+                    score_model)
 from .store import Store
 
-# Collect wider than we report so the regression learns the full price curve,
-# then filter the report tighter. (Phase 3.1: two separate thresholds.)
+# Three targets only. Each collects wider (for comps / the price curve) than it
+# reports, and by a lower model year than it reports, so the regression stays
+# well-fed while the report shows only what you'd actually buy.
+#   collect_min_year : how far back to pull for COMPS (price model quality)
+#   report_min_year  : oldest model year shown/alerted
+#   trim_pref        : trims to float to the top within a model (soft, not a filter)
+# Ioniq 5 is 2025+ in the report (native NACS port, no ICCU recall); 2022-2024
+# are still collected silently as comps. A dedicated 2025+ pull guarantees those
+# newer cars land in the DB even though they aren't the cheapest.
 TARGETS = [
     {"make": "BMW", "model": "i4", "collect_max": 45000, "report_max": 35000,
-     "weights": RankWeights()},
+     "collect_min_year": 2022, "report_min_year": 2022,
+     "weights": RankWeights(), "trim_pref": ("eDrive40",)},
     {"make": "Tesla", "model": "Model 3", "collect_max": 45000, "report_max": 35000,
-     "weights": RankWeights()},
-    # Ioniqs: mileage and model year matter more than the last dollar of price,
-    # so the secondary ranking weights are non-zero. battery_recall_years marks
-    # ICCU-affected years for the open-battery-recall flag.
-    {"make": "Hyundai", "model": "Ioniq 5", "collect_max": 38000, "report_max": 30000,
+     "collect_min_year": 2022, "report_min_year": 2022,
+     "weights": RankWeights(), "trim_pref": ()},
+    {"make": "Hyundai", "model": "Ioniq 5", "collect_max": 45000, "report_max": 35000,
+     "collect_min_year": 2022, "report_min_year": 2025,
      "weights": RankWeights(mileage_per_10k=0.15, per_model_year=0.20),
-     "battery_recall_years": {2022, 2023, 2024}},
-    {"make": "Hyundai", "model": "Ioniq 6", "collect_max": 38000, "report_max": 30000,
-     "weights": RankWeights(mileage_per_10k=0.15, per_model_year=0.20),
-     "battery_recall_years": {2023, 2024, 2025}},
+     "trim_pref": (), "battery_recall_years": {2022, 2023, 2024}},
 ]
-# Uppercased for case-insensitive matching: MarketCheck returns model casing
-# that varies from ours (e.g. "IONIQ 5" vs our "Ioniq 5").
-PRIMARY_MODELS = {(t["make"].upper(), t["model"].upper()) for t in TARGETS}
 
+PRIMARY_MAX_PAGES = 4           # 3 targets * 4 = 12, + Ioniq5 2025 pull ~= 14/day
+STALE_DAYS = 4                  # unseen this long -> drop from "available"
+TRIM_PREF_BONUS = 0.5           # rank_score bump for a preferred trim (e.g. eDrive40)
+NEW_LISTING_HOURS = 36          # "newly listed" window for the 🆕 tag
 
-def _is_primary(make: str, model: str) -> bool:
-    return ((make or "").upper(), (model or "").upper()) in PRIMARY_MODELS
-
-# Only cars this model year and newer are collected, scored, and reported.
-MIN_YEAR = 2022
-
-DISCOVERY_COLLECT_MIN = 10000   # EV-wide seed floor (skip sub-$10k beaters)
-DISCOVERY_COLLECT_MAX = 40000   # EV-wide seed ceiling
-DISCOVERY_MIN_YEAR = MIN_YEAR   # discovery ignores cars older than this
-DISCOVERY_MIN_PRICE = 10000     # ...and cheaper than this
-DISCOVERY_TOP_N = 5             # cap discovery alert volume
-PRIMARY_MAX_PAGES = 3
-DISCOVERY_MAX_PAGES = 3
-
-# Flags that mean "cheap for a bad reason" — a discovery outlier carrying any of
-# these is noise, not a find, so it never gets alerted.
+# "Cheap for a bad reason" flags — the digest won't surface a car carrying any,
+# even if its carfax is clean (e.g. a clean-title 1-owner car with 130k miles).
 BEATER_FLAGS = {"branded-title", "battery-warranty-exhausted",
                 "mileage-far-above-norm", "very-low-price-verify",
                 "price-implausibly-low-vs-model", "battery-degradation-known"}
 
-NEW_LISTING_HOURS = 36          # "newly listed" window for the digest
 _recall_cache: dict[tuple, list[dict]] = {}
 
 
@@ -83,21 +72,25 @@ def collect(store: Store) -> None:
         make, model = t["make"], t["model"]
         try:
             pulled = sources.fetch_marketcheck(
-                make, model, max_price=t["collect_max"], min_year=MIN_YEAR,
-                max_pages=PRIMARY_MAX_PAGES)
+                make, model, max_price=t["collect_max"],
+                min_year=t["collect_min_year"], max_pages=PRIMARY_MAX_PAGES)
+            # If we report a newer floor than we collect (Ioniq 5: report 2025+,
+            # collect 2022+), pull the newer band explicitly — sorted cheapest,
+            # those newer cars would otherwise never appear in the pages.
+            if t["report_min_year"] > t["collect_min_year"]:
+                pulled += sources.fetch_marketcheck(
+                    make, model, max_price=t["report_max"],
+                    min_year=t["report_min_year"], max_pages=PRIMARY_MAX_PAGES)
             new, updated = store.upsert(pulled)
             print(f"{make} {model}: {new} new, {updated} refreshed, {len(pulled)} pulled")
         except Exception:
             print(f"{make} {model} fetch failed:\n{traceback.format_exc()}", file=sys.stderr)
 
     try:
-        ev = sources.fetch_marketcheck_ev(
-            min_price=DISCOVERY_COLLECT_MIN, max_price=DISCOVERY_COLLECT_MAX,
-            min_year=MIN_YEAR, max_pages=DISCOVERY_MAX_PAGES)
-        new, updated = store.upsert(ev)
-        print(f"discovery EVs: {new} new, {updated} refreshed, {len(ev)} pulled")
+        gone = store.deactivate_stale(STALE_DAYS)
+        print(f"deactivated {gone} stale listing(s) (unseen > {STALE_DAYS}d)")
     except Exception:
-        print(f"discovery fetch failed:\n{traceback.format_exc()}", file=sys.stderr)
+        print(f"stale sweep failed:\n{traceback.format_exc()}", file=sys.stderr)
 
     try:
         decoded = vin.enrich_store(store.conn)
@@ -145,8 +138,8 @@ def pick_primary(store: Store) -> list[Scored]:
         make, model = t["make"], t["model"]
         comps = [dict(r) for r in store.comps(make, model)]
         live = [dict(r) for r in store.active(make, model)
-                if (r["price"] or 0) <= t["report_max"]           # report threshold
-                and (r["year"] or 0) >= MIN_YEAR]                 # 2022+ only
+                if (r["price"] or 0) <= t["report_max"]            # report price cap
+                and (r["year"] or 0) >= t["report_min_year"]]      # report year floor
         new_ids = {r["listing_id"] for r in live if r["first_seen"] >= cutoff_ts}
         scored = score_model(comps, live,
                              battery_recall_years=t.get("battery_recall_years"))
@@ -157,30 +150,58 @@ def pick_primary(store: Store) -> list[Scored]:
         # Record each pick's composite (z + this target's secondary weights) so
         # picks from all targets can be ranked together. deal_score is a robust
         # z standardized per-model, so it's comparable across models; the weights
-        # refine ordering within a target (e.g. low-mileage Ioniqs first).
+        # refine ordering within a target (e.g. low-mileage Ioniqs first). A
+        # preferred trim (eDrive40) gets a small bump so it floats up among peers.
+        prefs = tuple(p.lower() for p in t.get("trim_pref", ()))
         for s in strong:
             s.rank_score = composite_rank(s, t["weights"])
+            if prefs and any(p in (s.trim or "").lower() for p in prefs):
+                s.rank_score -= TRIM_PREF_BONUS
             s.new_today = s.listing_id in new_ids
         picks += strong
     picks.sort(key=lambda s: s.rank_score)   # global order across all targets
     return picks
 
 
-def pick_discovery(store: Store) -> list[Scored]:
-    comps = [dict(r) for r in store.all_comps()
-             if not _is_primary(r["make"], r["model"])]
-    live = [dict(r) for r in store.all_active()
-            if not _is_primary(r["make"], r["model"])]
-    scored = score_discovery(comps, live)
-    strong = [s for s in scored if s.deal_score <= DISCOVERY_CUTOFF]
-    # A real find is a big negative residual with NO "cheap for a bad reason"
-    # signal: recent enough, not dirt-cheap, and carrying no beater flags.
-    clean = [s for s in strong
-             if s.year >= DISCOVERY_MIN_YEAR
-             and s.price >= DISCOVERY_MIN_PRICE
-             and not (BEATER_FLAGS & set(s.flags))]
-    clean.sort(key=lambda s: s.deal_score)
-    return clean[:DISCOVERY_TOP_N]
+# --------------------------------------------------------------------------
+# Carfax cleanliness (the only history signals MarketCheck exposes)
+# --------------------------------------------------------------------------
+
+def _title_branded(p: Scored) -> bool:
+    """A branded/salvage/etc. title word was detected. Note: title_status is
+    None for most cars — MarketCheck's carfax_clean_title is a sparse POSITIVE
+    confirmation (True only ~8% of the time), so False/None means 'unconfirmed',
+    NOT 'branded'."""
+    return bool(p.title_status) and p.title_status != "clean"
+
+
+def _is_clean_carfax(p: Scored) -> bool:
+    """The 'look here first' tier. MarketCheck exposes only two history signals,
+    and only one is well-populated — single owner (carfax_1_owner). So Tier 1 is
+    single-owner AND not branded. A carfax-confirmed clean title, when present,
+    is shown as a bonus. A full accident/service Carfax is a paid per-VIN pull
+    you run on the shortlist; this just floats the strongest signals up."""
+    return p.one_owner is True and not _title_branded(p)
+
+
+def _carfax_label(p: Scored) -> str:
+    if _title_branded(p):
+        return f"{p.title_status.upper()} TITLE ⚠️"
+    if p.one_owner is True:
+        owner = "1 owner"
+    elif p.one_owner is False:
+        owner = "multiple/unconfirmed owners"
+    else:
+        owner = "owner count unknown"
+    title = "clean title ✓" if p.title_status == "clean" else "title not carfax-confirmed"
+    tick = " ✅" if _is_clean_carfax(p) else ""
+    return f"{owner}, {title}{tick}"
+
+
+def _is_good_pick(p: Scored) -> bool:
+    """What the digest surfaces: clean carfax AND no 'cheap for a bad reason'
+    flag (branded title, worn-out battery, sky-high miles, etc.)."""
+    return _is_clean_carfax(p) and not (BEATER_FLAGS & set(p.flags))
 
 
 # --------------------------------------------------------------------------
@@ -189,8 +210,10 @@ def pick_discovery(store: Store) -> list[Scored]:
 
 def _pick_block(p: Scored) -> list[str]:
     lc = landed_cost(p.price, p.state, seller_type=p.seller_type)
-    lines = [f"## {p.year} {p.make} {p.model} {p.trim} — "
+    tag = " 🆕" if p.new_today else ""
+    lines = [f"## {p.year} {p.make} {p.model} {p.trim}{tag} — "
              f"${p.price:,} ask / ${lc.total:,} landed"]
+    lines.append(f"- Carfax: {_carfax_label(p)}")
     lines.append(f"- Model estimate: ${p.predicted:,} ({p.discount_pct:+.1f}% under)")
     lines.append(f"- Score: {p.deal_score} ({p.method})")
     lines.append(f"- Landed adds ${lc.premium_over_asking:,} "
@@ -213,34 +236,33 @@ def _pick_block(p: Scored) -> list[str]:
     return lines
 
 
-def render(primary: list[Scored], discovery: list[Scored]) -> str:
+def render(primary: list[Scored]) -> str:
+    """The full 'truth doc', tiered: clean-carfax cars (clean title + 1 owner)
+    first, everything else below. Both tiers keep the global deal ranking."""
     day = datetime.now().strftime("%Y-%m-%d")
-    lines = [f"# EV deal scan {day}", ""]
+    lines = [f"# EV deal scan {day}", "",
+             f"{len(primary)} available listing(s) below z={PRIMARY_CUTOFF} "
+             f"across BMW i4, Tesla Model 3, Hyundai Ioniq 5.", ""]
 
-    lines.append("## Primary targets")
-    lines.append("")
-    if primary:
-        lines.append(f"{len(primary)} listing(s) below z={PRIMARY_CUTOFF}.")
-        lines.append("")
-        for p in primary:
+    clean = [p for p in primary if _is_clean_carfax(p)]
+    other = [p for p in primary if not _is_clean_carfax(p)]
+
+    lines += [f"## ✅ Single-owner, not branded — look here first ({len(clean)})",
+              "*Carfax-confirmed clean title marked with ✓. MarketCheck can't see "
+              "accident history — run a full Carfax on your shortlist.*", ""]
+    if clean:
+        for p in clean:
             lines += _pick_block(p)
     else:
-        lines.append("Nothing crossed the primary threshold today.")
-        lines.append("")
+        lines += ["None today.", ""]
 
-    lines.append("---")
-    lines.append("")
-    lines.append(f"## Discovery — statistical outliers across all used EVs (z <= {DISCOVERY_CUTOFF})")
-    lines.append("")
-    if discovery:
-        lines.append("Strange listings worth a look. Verify hard — most large "
-                     "outliers are data errors or hidden problems.")
-        lines.append("")
-        for p in discovery:
+    lines += ["---", "", f"## ⚠️ Everything else — unconfirmed owner, or flagged "
+              f"({len(other)})", ""]
+    if other:
+        for p in other:
             lines += _pick_block(p)
     else:
-        lines.append("No discovery outliers cleared the bar today.")
-        lines.append("")
+        lines += ["None today.", ""]
     return "\n".join(lines)
 
 
@@ -254,45 +276,40 @@ def _digest_line(p: Scored, bullet: str = "•") -> str:
     port = f" · {p.charge_port}" if p.charge_port else ""
     return (f"{bullet} {p.year} {p.make} {p.model} {p.trim}{tag} · z={p.deal_score}\n"
             f"   ${p.price:,} ask · est ${p.predicted:,} · ${lc.total:,} landed · "
-            f"{p.mileage:,} mi · {p.city} {p.state}{port}{flags}\n"
+            f"{p.mileage:,} mi · {p.city} {p.state}{port}\n"
+            f"   carfax: {_carfax_label(p)}{flags}\n"
             f"   {p.url}")
 
 
-def build_digest(primary: list[Scored], discovery: list[Scored]) -> str:
-    """The daily Telegram digest: the standout deal, the best current clean pick
-    for each of the four target models, and any discovery outliers. The full
-    ranked list rides along as an attached report.md."""
+def build_digest(primary: list[Scored]) -> str:
+    """The daily Telegram digest, built ONLY from good picks (clean carfax + no
+    beater flags): the standout deal and the best current pick per target model.
+    The full tiered report.md rides along as an attached document."""
     day = datetime.now().strftime("%Y-%m-%d")
     lines = [f"📊 EV deal digest · {day}", ""]
 
-    clean = [p for p in primary if not (BEATER_FLAGS & set(p.flags))]
+    good = [p for p in primary if _is_good_pick(p)]   # primary already global-ranked
     best_per_model: dict[tuple, Scored] = {}
-    for p in clean:                       # primary is already globally ranked
+    for p in good:
         best_per_model.setdefault((p.make.upper(), p.model.upper()), p)
 
-    pool = clean + discovery
-    standout = min(pool, key=lambda s: s.deal_score) if pool else None
+    standout = min(good, key=lambda s: s.deal_score) if good else None
     if standout:
         lines += ["⭐ STANDOUT DEAL", _digest_line(standout, ""), ""]
 
-    lines.append("BEST CURRENT DEAL PER MODEL")
+    lines.append("BEST SINGLE-OWNER DEAL PER MODEL")
     for t in TARGETS:
         p = best_per_model.get((t["make"].upper(), t["model"].upper()))
         if p:
             lines.append(_digest_line(p))
         else:
-            lines.append(f"• {t['make']} {t['model']}: no clean pick under "
-                         f"${t['report_max']:,} today")
+            lines.append(f"• {t['make']} {t['model']}: no single-owner clean pick "
+                         f"under ${t['report_max']:,} today")
     lines.append("")
 
-    if discovery:
-        lines.append("🔍 DISCOVERY OUTLIERS (any used EV)")
-        for p in discovery:
-            lines.append(_digest_line(p))
-        lines.append("")
-
-    lines.append(f"{len(primary)} total picks below cutoff — full ranked list "
-                 f"attached (report.md).")
+    n_clean = sum(1 for p in primary if _is_clean_carfax(p))
+    lines.append(f"{n_clean} single-owner of {len(primary)} available picks — "
+                 f"full tiered list attached (report.md).")
     return "\n".join(lines)
 
 
@@ -312,8 +329,7 @@ def main() -> int:
         collect(store)
 
     primary = pick_primary(store)
-    discovery = pick_discovery(store)
-    body = render(primary, discovery)
+    body = render(primary)
 
     drops = alert.price_drops(store.conn)
     if drops:
@@ -327,12 +343,12 @@ def main() -> int:
     with open(args.out, "w") as fh:
         fh.write(body)
 
-    # Daily push: a compact digest (standout + best-per-model + discovery),
-    # then the full ranked report.md as an attachment. Best-effort — a notify
+    # Daily push: a compact digest (standout + best clean-carfax per model),
+    # then the full tiered report.md as an attachment. Best-effort — a notify
     # hiccup (e.g. a Telegram timeout) must never crash the scan and skip the
     # DB commit that follows in CI.
     try:
-        digest = build_digest(primary, discovery)
+        digest = build_digest(primary)
         if alert.send_telegram(digest, parse_mode=None):
             alert.send_telegram_document(args.out, caption="Full ranked list")
     except Exception:

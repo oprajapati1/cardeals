@@ -131,6 +131,7 @@ def parse_mc_listing(r: dict, make_hint: str | None = None,
         lon=_to_float(dealer.get("longitude")),
         seller_type=r.get("seller_type"),
         title_status=_title_status(r),
+        one_owner=r.get("carfax_1_owner") if isinstance(r.get("carfax_1_owner"), bool) else None,
         url=r.get("vdp_url"),
         raw=r,
     )
