@@ -1,8 +1,8 @@
-# EV deal scan 2026-08-29
+# EV deal scan 2026-08-30
 
-103 available listing(s) below z=-1.25 across BMW i4, Tesla Model 3, Hyundai Ioniq 5.
+95 available listing(s) below z=-1.25 across BMW i4, Tesla Model 3, Hyundai Ioniq 5.
 
-## ✅ Single-owner, not branded — look here first (23)
+## ✅ Single-owner, not branded — look here first (21)
 *Carfax-confirmed clean title marked with ✓. MarketCheck can't see accident history — run a full Carfax on your shortlist.*
 
 ## 2022 BMW i4 eDrive40 GC — $23,632 ask / $27,052 landed
@@ -44,16 +44,6 @@
 - Landed adds $3,573 (transport $1,473, tax $1,630, doc $85, 3,068 mi)
 - 42,241 mi | Santa Clara, CA | via marketcheck
 - https://www.stevenscreekbmw.com/used/BMW/2023-BMW-i4-near-San-Jose-d0d9ed02ac181f7423508e31a7b972a2.htm
-
-## 2025 Hyundai IONIQ 5 SE Standard Range RWD — $20,998 ask / $23,496 landed
-- Carfax: 1 owner, title not carfax-confirmed ✅
-- Model estimate: $25,691 (+18.3% under)
-- Score: -3.09 (hedonic)
-- Landed adds $2,498 (transport $526, tax $1,312, doc $275, 731 mi)
-- 5,006 mi | Cuyahoga Falls, OH | via marketcheck
-- Charge port: NACS
-- Battery warranty remaining (federal 8yr/100k floor): ~84 months
-- https://www.hyundaiofakron.com/used/Hyundai/2025-Hyundai-IONIQ-5-6c5052f9ac181c46cdfd0dfe2e697ffc.htm
 
 ## 2022 Tesla Model 3 Long Range — $12,995 ask / $15,966 landed
 - Carfax: 1 owner, title not carfax-confirmed ✅
@@ -98,17 +88,7 @@
 - Battery warranty remaining (federal 8yr/100k floor): ~84 months
 - https://www.hyundaiofakron.com/used/Hyundai/2025-Hyundai-IONIQ-5-6c5052f9ac181c46cdfd0dfe2e697ffc.htm
 
-## 2025 Hyundai IONIQ 5 SEL AWD — $27,398 ask / $30,296 landed
-- Carfax: 1 owner, title not carfax-confirmed ✅
-- Model estimate: $31,852 (+14.0% under)
-- Score: -2.27 (hedonic)
-- Landed adds $2,898 (transport $526, tax $1,712, doc $275, 731 mi)
-- 518 mi | Cuyahoga Falls, OH | via marketcheck
-- Charge port: NACS
-- Battery warranty remaining (federal 8yr/100k floor): ~84 months
-- https://www.hyundaiofakron.com/used/Hyundai/2025-Hyundai-IONIQ-5-5d461dacac181a15172eb395879daf36.htm
-
-## 2024 BMW i4 eDrive35 🆕 — $27,897 ask / $31,160 landed
+## 2024 BMW i4 eDrive35 — $27,897 ask / $31,160 landed
 - Carfax: 1 owner, title not carfax-confirmed ✅
 - Model estimate: $29,384 (+5.1% under)
 - Score: -1.95 (hedonic)
@@ -151,7 +131,7 @@
 - Battery warranty remaining (federal 8yr/100k floor): ~84 months
 - https://www.hyundaiofakron.com/used/Hyundai/2025-Hyundai-IONIQ-5-5d461dacac181a15172eb395879daf36.htm
 
-## 2022 Tesla Model 3 Standard Range 🆕 — $13,995 ask / $17,029 landed
+## 2022 Tesla Model 3 Standard Range — $13,995 ask / $17,029 landed
 - Carfax: 1 owner, title not carfax-confirmed ✅
 - Model estimate: $16,451 (+14.9% under)
 - Score: -1.71 (hedonic)
@@ -204,7 +184,7 @@
 
 ---
 
-## ⚠️ Everything else — unconfirmed owner, or flagged (80)
+## ⚠️ Everything else — unconfirmed owner, or flagged (74)
 
 ## 2023 BMW i4 eDrive30 GC 🆕 — $22,488 ask / $24,594 landed
 - Carfax: multiple/unconfirmed owners, title not carfax-confirmed
@@ -214,14 +194,6 @@
 - 28,499 mi | Valley Stream, NY | via marketcheck
 - https://www.cpmautos.com/2023-BMW-I4-Valley-Stream-NY-North-Valley-Stream-Lynbrook-Woodmere-Nassau/used_car/OP9%5DOcv6hjA=
 
-## 2023 BMW i4 eDrive30 GC — $22,588 ask / $24,700 landed
-- Carfax: multiple/unconfirmed owners, title not carfax-confirmed
-- Model estimate: $27,569 (+18.1% under)
-- Score: -6.63 (hedonic)
-- Landed adds $2,112 (transport $140, tax $1,412, doc $175, 228 mi)
-- 30,261 mi | Hempstead, NY | via marketcheck
-- https://www.cagautos.net/2023-BMW-I4-Hempstead-NY-Uniondale-West-Hempstead-Garden-City-Nassau/used_car/eAlIffFLpC4=
-
 ## 2023 BMW i4 eDrive35 🆕 — $22,288 ask / $24,381 landed
 - Carfax: multiple/unconfirmed owners, title not carfax-confirmed
 - Model estimate: $27,154 (+17.9% under)
@@ -230,22 +202,6 @@
 - 30,261 mi | Hempstead, NY | via marketcheck
 - https://www.cagautos.net/2023-BMW-I4-Hempstead-NY-Uniondale-West-Hempstead-Garden-City-Nassau/used_car/eAlIffFLpC4=
 
-## 2026 BMW i4 xDrive40 — $29,159 ask / $32,357 landed
-- Carfax: owner count unknown, title not carfax-confirmed
-- Model estimate: $35,434 (+17.7% under)
-- Score: -6.5 (hedonic)
-- Landed adds $3,198 (transport $641, tax $1,822, doc $350, 1,105 mi)
-- 1,574 mi | Des Plaines, IL | via marketcheck
-- https://www.autonation.com/cars/WBY43HD06TFW28226
-
-## 2023 BMW i4 eDrive30 GC — $22,588 ask / $24,700 landed
-- Carfax: multiple/unconfirmed owners, title not carfax-confirmed
-- Model estimate: $27,354 (+17.4% under)
-- Score: -6.39 (hedonic)
-- Landed adds $2,112 (transport $140, tax $1,412, doc $175, 228 mi)
-- 35,847 mi | Valley Stream, NY | via marketcheck
-- https://www.cpmautos.com/2023-BMW-I4-Valley-Stream-NY-North-Valley-Stream-Lynbrook-Woodmere-Nassau/used_car/wBjGVs093tQ=
-
 ## 2023 BMW i4 eDrive35 🆕 — $22,488 ask / $24,594 landed
 - Carfax: multiple/unconfirmed owners, title not carfax-confirmed
 - Model estimate: $26,942 (+16.5% under)
@@ -253,14 +209,6 @@
 - Landed adds $2,106 (transport $140, tax $1,406, doc $175, 228 mi)
 - 35,847 mi | Valley Stream, NY | via marketcheck
 - https://www.cpmautos.com/2023-BMW-I4-Valley-Stream-NY-North-Valley-Stream-Lynbrook-Woodmere-Nassau/used_car/wBjGVs093tQ=
-
-## 2023 BMW i4 eDrive35 — $22,588 ask / $24,700 landed
-- Carfax: multiple/unconfirmed owners, title not carfax-confirmed
-- Model estimate: $27,002 (+16.3% under)
-- Score: -5.97 (hedonic)
-- Landed adds $2,112 (transport $140, tax $1,412, doc $175, 228 mi)
-- 34,155 mi | Valley Stream, NY | via marketcheck
-- https://www.cpmautos.com/2023-BMW-I4-Valley-Stream-NY-North-Valley-Stream-Lynbrook-Woodmere-Nassau/used_car/5jwfnINjpFk=
 
 ## 2023 BMW i4 eDrive35 🆕 — $22,488 ask / $24,594 landed
 - Carfax: multiple/unconfirmed owners, title not carfax-confirmed
@@ -279,7 +227,7 @@
 - Check: mileage-far-above-norm, battery-warranty-exhausted
 - https://www.premierautova.com/used-2022-TESLA-MODEL-3-LONG-RANGE-dumfries-virginia-22026/vd/655757
 
-## 2023 BMW i4 eDrive30 GC 🆕 — $22,988 ask / $25,125 landed
+## 2023 BMW i4 eDrive30 GC — $22,988 ask / $25,125 landed
 - Carfax: multiple/unconfirmed owners, title not carfax-confirmed
 - Model estimate: $27,287 (+15.8% under)
 - Score: -5.75 (hedonic)
@@ -338,7 +286,7 @@
 - Check: mileage-far-above-norm, battery-warranty-exhausted
 - https://www.crownroyaldrivenc.com/inventory/tesla/model-3/crd-438896/
 
-## 2023 BMW i4 eDrive30 GC 🆕 — $26,500 ask / $29,755 landed
+## 2023 BMW i4 eDrive30 GC — $26,500 ask / $29,755 landed
 - Carfax: multiple/unconfirmed owners, title not carfax-confirmed
 - Model estimate: $29,296 (+9.5% under)
 - Score: -3.49 (hedonic)
@@ -441,7 +389,7 @@
 - Check: mileage-far-above-norm, battery-warranty-exhausted
 - https://www.premierautova.com/used-2023-TESLA-MODEL-3-Standard-Range-dumfries-virginia-22026/vd/654466
 
-## 2023 Tesla Model 3 unknown 🆕 — $13,700 ask / $16,639 landed
+## 2023 Tesla Model 3 unknown — $13,700 ask / $16,639 landed
 - Carfax: multiple/unconfirmed owners, title not carfax-confirmed
 - Model estimate: $18,095 (+24.3% under)
 - Score: -2.8 (hedonic)
@@ -454,14 +402,6 @@
 - Model estimate: $27,827 (+7.3% under)
 - Score: -2.71 (hedonic)
 - Landed adds $3,695 (transport $798, tax $1,612, doc $900, 1,377 mi)
-- 67,153 mi | Miami, FL | via marketcheck
-- https://www.floridafinecars.com/carsforsale/2023-BMW-I4-MIAMI-FL-Stock=162042
-
-## 2023 BMW i4 eDrive30 GC — $26,195 ask / $29,915 landed
-- Carfax: multiple/unconfirmed owners, title not carfax-confirmed
-- Model estimate: $28,253 (+7.3% under)
-- Score: -2.7 (hedonic)
-- Landed adds $3,720 (transport $798, tax $1,637, doc $900, 1,377 mi)
 - 67,153 mi | Miami, FL | via marketcheck
 - https://www.floridafinecars.com/carsforsale/2023-BMW-I4-MIAMI-FL-Stock=162042
 
@@ -546,7 +486,7 @@
 - Check: mileage-far-above-norm, battery-warranty-exhausted
 - https://www.premierautosale.com/Inventory/Details/7daea7e1-e988-47a9-a4f9-0eafb0c31add
 
-## 2026 Hyundai IONIQ 5 SEL RWD 🆕 — $33,072 ask / $37,298 landed
+## 2026 Hyundai IONIQ 5 SEL RWD — $33,072 ask / $37,298 landed
 - Carfax: multiple/unconfirmed owners, title not carfax-confirmed
 - Model estimate: $38,379 (+13.8% under)
 - Score: -2.24 (hedonic)
@@ -556,7 +496,7 @@
 - Battery warranty remaining (federal 8yr/100k floor): ~96 months
 - https://www.billluke.com/inventory/used-2026-hyundai-ioniq-5-sel-rwd-4d-sport-utility-7yakn4da6ty059542/
 
-## 2023 BMW i4 eDrive40 GC 🆕 — $25,988 ask / $28,312 landed
+## 2023 BMW i4 eDrive40 GC — $25,988 ask / $28,312 landed
 - Carfax: multiple/unconfirmed owners, title not carfax-confirmed
 - Model estimate: $27,155 (+4.3% under)
 - Score: -1.7 (hedonic)
@@ -572,7 +512,7 @@
 - 36,735 mi | San Francisco, CA | via marketcheck
 - https://www.bmwsf.com/inventory/used-2023-bmw-i4-edrive35-edrive35-rwd-4dr-car-wby43aw01pfp96141/
 
-## 2023 Tesla Model 3 unknown 🆕 — $14,700 ask / $17,702 landed
+## 2023 Tesla Model 3 unknown — $14,700 ask / $17,702 landed
 - Carfax: multiple/unconfirmed owners, title not carfax-confirmed
 - Model estimate: $17,906 (+17.9% under)
 - Score: -2.04 (hedonic)
@@ -647,15 +587,6 @@
 - 22,691 mi | San Francisco, CA | via marketcheck
 - https://www.bmwsf.com/inventory/used-2023-bmw-i4-edrive35-edrive35-rwd-4dr-car-wby43aw08pfp83676/
 
-## 2022 Tesla Model 3 Standard Range — $13,495 ask / $16,421 landed
-- Carfax: multiple/unconfirmed owners, title not carfax-confirmed
-- Model estimate: $16,070 (+16.0% under)
-- Score: -1.83 (hedonic)
-- Landed adds $2,926 (transport $798, tax $843, doc $900, 1,377 mi)
-- 159,775 mi | Orlando, FL | via marketcheck
-- Check: mileage-far-above-norm, battery-warranty-exhausted
-- https://superauto42.com/vehicles/2022-tesla-model-3-standard-8/
-
 ## 2022 Tesla Model 3 Long Range — $14,999 ask / $17,071 landed
 - Carfax: multiple/unconfirmed owners, title not carfax-confirmed
 - Model estimate: $17,804 (+15.8% under)
@@ -682,7 +613,7 @@
 - Check: mileage-far-above-norm, battery-warranty-exhausted
 - https://www.crownroyaldrivenc.com/inventory/tesla/model-3/crd-453899/
 
-## 2023 BMW i4 eDrive30 GC 🆕 — $27,950 ask / $31,216 landed
+## 2023 BMW i4 eDrive30 GC — $27,950 ask / $31,216 landed
 - Carfax: multiple/unconfirmed owners, title not carfax-confirmed
 - Model estimate: $29,236 (+4.4% under)
 - Score: -1.73 (hedonic)
@@ -765,7 +696,7 @@
 - 26,981 mi | Santa Monica, CA | via marketcheck
 - http://www.bmwsantamonica.com/inventory/certified-used-2023-bmw-i4-edrive35-rwd-gran-coupe-wby43aw01pfr01101/
 
-## 2023 BMW i4 eDrive35 🆕 — $27,965 ask / $31,656 landed
+## 2023 BMW i4 eDrive35 — $27,965 ask / $31,656 landed
 - Carfax: multiple/unconfirmed owners, title not carfax-confirmed
 - Model estimate: $29,090 (+3.9% under)
 - Score: -1.55 (hedonic)
@@ -832,7 +763,7 @@
 - 53,785 mi | Los Angeles, CA | via marketcheck
 - https://www.infinitiofvannuys.com/inventory/Used-2023-BMW-i4-eDrive35-WBY43AW07PFP65105/
 
-## 2025 Hyundai IONIQ 5 Limited RWD 🆕 — $26,999 ask / $30,352 landed
+## 2025 Hyundai IONIQ 5 Limited RWD — $26,999 ask / $30,352 landed
 - Carfax: multiple/unconfirmed owners, title not carfax-confirmed
 - Model estimate: $30,400 (+11.2% under)
 - Score: -1.75 (hedonic)
