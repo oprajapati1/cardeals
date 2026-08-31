@@ -1,4 +1,4 @@
-# EV deal scan 2026-08-30
+# EV deal scan 2026-08-31
 
 95 available listing(s) below z=-1.25 across BMW i4, Tesla Model 3, Hyundai Ioniq 5.
 
@@ -37,7 +37,7 @@
 - 52,818 mi | Inglewood, CA | via marketcheck
 - https://www.carluxlax.com/vehicle-details/2023-bmw-i4-edrive35-sedan-41f955ff80ed4e7b85f0342a9b96988d
 
-## 2023 BMW i4 eDrive35 🆕 — $26,076 ask / $29,649 landed
+## 2023 BMW i4 eDrive35 — $26,076 ask / $29,649 landed
 - Carfax: 1 owner, title not carfax-confirmed ✅
 - Model estimate: $28,493 (+8.5% under)
 - Score: -3.12 (hedonic)
@@ -186,7 +186,7 @@
 
 ## ⚠️ Everything else — unconfirmed owner, or flagged (74)
 
-## 2023 BMW i4 eDrive30 GC 🆕 — $22,488 ask / $24,594 landed
+## 2023 BMW i4 eDrive30 GC — $22,488 ask / $24,594 landed
 - Carfax: multiple/unconfirmed owners, title not carfax-confirmed
 - Model estimate: $27,646 (+18.7% under)
 - Score: -6.86 (hedonic)
@@ -194,7 +194,7 @@
 - 28,499 mi | Valley Stream, NY | via marketcheck
 - https://www.cpmautos.com/2023-BMW-I4-Valley-Stream-NY-North-Valley-Stream-Lynbrook-Woodmere-Nassau/used_car/OP9%5DOcv6hjA=
 
-## 2023 BMW i4 eDrive35 🆕 — $22,288 ask / $24,381 landed
+## 2023 BMW i4 eDrive35 — $22,288 ask / $24,381 landed
 - Carfax: multiple/unconfirmed owners, title not carfax-confirmed
 - Model estimate: $27,154 (+17.9% under)
 - Score: -6.58 (hedonic)
@@ -202,7 +202,7 @@
 - 30,261 mi | Hempstead, NY | via marketcheck
 - https://www.cagautos.net/2023-BMW-I4-Hempstead-NY-Uniondale-West-Hempstead-Garden-City-Nassau/used_car/eAlIffFLpC4=
 
-## 2023 BMW i4 eDrive35 🆕 — $22,488 ask / $24,594 landed
+## 2023 BMW i4 eDrive35 — $22,488 ask / $24,594 landed
 - Carfax: multiple/unconfirmed owners, title not carfax-confirmed
 - Model estimate: $26,942 (+16.5% under)
 - Score: -6.04 (hedonic)
@@ -210,7 +210,7 @@
 - 35,847 mi | Valley Stream, NY | via marketcheck
 - https://www.cpmautos.com/2023-BMW-I4-Valley-Stream-NY-North-Valley-Stream-Lynbrook-Woodmere-Nassau/used_car/wBjGVs093tQ=
 
-## 2023 BMW i4 eDrive35 🆕 — $22,488 ask / $24,594 landed
+## 2023 BMW i4 eDrive35 — $22,488 ask / $24,594 landed
 - Carfax: multiple/unconfirmed owners, title not carfax-confirmed
 - Model estimate: $26,875 (+16.3% under)
 - Score: -5.97 (hedonic)
@@ -405,7 +405,7 @@
 - 67,153 mi | Miami, FL | via marketcheck
 - https://www.floridafinecars.com/carsforsale/2023-BMW-I4-MIAMI-FL-Stock=162042
 
-## 2023 BMW i4 eDrive40 🆕 — $25,488 ask / $27,781 landed
+## 2023 BMW i4 eDrive40 — $25,488 ask / $27,781 landed
 - Carfax: multiple/unconfirmed owners, title not carfax-confirmed
 - Model estimate: $26,994 (+5.6% under)
 - Score: -2.13 (hedonic)
@@ -536,7 +536,7 @@
 - 20,465 mi | Los Angeles, CA | via marketcheck
 - https://autostopgroupinc.com/autostop-group-granada-hills/inventory/5YJ3E1EA7PF558509
 
-## 2023 BMW i4 eDrive35 🆕 — $27,503 ask / $31,165 landed
+## 2023 BMW i4 eDrive35 — $27,503 ask / $31,165 landed
 - Carfax: multiple/unconfirmed owners, title not carfax-confirmed
 - Model estimate: $29,034 (+5.3% under)
 - Score: -2.02 (hedonic)
@@ -553,7 +553,7 @@
 - Check: mileage-far-above-norm, battery-warranty-exhausted
 - https://www.thekingdomautodealership.com/inventory/tesla/model-3/202678/
 
-## 2023 BMW i4 eDrive35 🆕 — $27,816 ask / $31,497 landed
+## 2023 BMW i4 eDrive35 — $27,816 ask / $31,497 landed
 - Carfax: multiple/unconfirmed owners, title not carfax-confirmed
 - Model estimate: $29,324 (+5.1% under)
 - Score: -1.98 (hedonic)
@@ -621,7 +621,7 @@
 - 32,065 mi | Plano, TX | via marketcheck
 - https://www.autowebexpo.com/used/BMW/2023-BMW-i4-carrollton-tx-4098ce90ac185c30e41528d462908103.htm
 
-## 2024 BMW i4 eDrive35 🆕 — $28,122 ask / $31,399 landed
+## 2024 BMW i4 eDrive35 — $28,122 ask / $31,399 landed
 - Carfax: multiple/unconfirmed owners, title not carfax-confirmed
 - Model estimate: $29,384 (+4.3% under)
 - Score: -1.7 (hedonic)
